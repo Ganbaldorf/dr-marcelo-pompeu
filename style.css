@@ -842,6 +842,30 @@ button {
   margin-top: 32px;
 }
 
+.section-compact {
+  padding-block: clamp(44px, 5vw, 68px);
+}
+
+.portal-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 48px;
+}
+
+.portal-banner .section-title {
+  max-width: 22ch;
+}
+
+.portal-banner .section-intro {
+  margin-top: 14px;
+}
+
+.portal-cta {
+  flex-shrink: 0;
+}
+
 /* Footer */
 .site-footer {
   padding-block: 32px;
@@ -963,9 +987,14 @@ button {
 
   .hero-actions .btn,
   .triage-actions .btn,
-  .booking-cta .btn {
+  .booking-cta .btn,
+  .portal-cta .btn {
     width: 100%;
     text-align: center;
+  }
+
+  .portal-cta {
+    width: 100%;
   }
 
   .hero-carousel-controls {
