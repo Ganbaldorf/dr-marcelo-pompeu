@@ -176,13 +176,13 @@
       const R = W * 1.35;
       const th = (i - 2.5) * stepAngle(R);
       const cx = W * 0.5;
-      const cy = H * 0.86 + R;
+      const cy = H * 0.78 + R;
       return [cx + R * Math.sin(th), cy - R * Math.cos(th) + cw * 0.2, (th * 180) / Math.PI, 1, 1];
     }
     const R = (1250 * W) / 1440;
     const th = (i - 2.5) * stepAngle(R);
     const cx = W * 0.55;
-    const cy = H * 0.86 + R;
+    const cy = H * 0.78 + R;
     return [cx + R * Math.sin(th) - W * 0.02, cy - R * Math.cos(th), (th * 180) / Math.PI, 1, 1];
   }
 
@@ -213,7 +213,7 @@
 
   function getPilePose(i, opacity = 1) {
     const x = W * 0.5 + ((i % 3) - 1) * cw * 0.08;
-    const y = H * 0.62 + (((i * 7) % 5) - 2) * cw * 0.04;
+    const y = H * 0.55 + (((i * 7) % 5) - 2) * cw * 0.04;
     const sign = i % 2 === 0 ? 1 : -1;
     const rot = sign * (4 + i * 1.3);
     return [x, y, rot, 1, opacity];
@@ -227,7 +227,7 @@
     const th = slot * stepAngle(R);
     const deg = (th * 180) / Math.PI;
     const cx = W * 0.5;
-    const cy = (isMobile ? H * 0.76 : H * 0.82) + R;
+    const cy = (isMobile ? H * 0.62 : H * 0.64) + R;
     const vis = Math.abs(deg) < 62 ? 1 : 0;
     return [cx + R * Math.sin(th), cy - R * Math.cos(th), deg, 1, vis];
   }
