@@ -426,6 +426,7 @@
   });
 
   const bookingEl = document.getElementById('agendamento');
+  const revealItems = Array.from(document.querySelectorAll('[data-reveal]'));
   const startTime = performance.now();
   let lastFrame = startTime;
   let skyDisplayProgress = 0;
@@ -673,10 +674,24 @@
     const blackout = clamp((q - 0.45) / 0.4, 0, 1);
     blackoutLayer.style.opacity = String(blackout);
 
-    const inBlackout = p > 0.985 && sy < storyTop + storySpan + H * 0.4;
+    const pastStory = sy > storyTop + storySpan + H * 0.15;
     const bookingRect = bookingEl ? bookingEl.getBoundingClientRect() : null;
     const inBooking = bookingRect ? bookingRect.top < navH && bookingRect.bottom > 20 : false;
-    document.body.classList.toggle('dark-nav', inBlackout || inBooking);
+    document.body.classList.toggle('solid-nav', pastStory);
+    document.body.classList.toggle('dark-nav', inBooking);
+
+    // Guarantee any section entering the viewport reveals immediately (never stays blank)
+    if (revealItems.length) {
+      for (let r = 0; r < revealItems.length; r++) {
+        const el = revealItems[r];
+        if (!el.classList.contains('is-visible')) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < H + 80) {
+            el.classList.add('is-visible');
+          }
+        }
+      }
+    }
 
     requestAnimationFrame(tick);
   }
@@ -687,7 +702,6 @@
   /* =========================================================
      6. Below-fold Reveal + Mobile Menu + Triage
      ========================================================= */
-  const revealItems = Array.from(document.querySelectorAll('[data-reveal]'));
   if (prefersReducedMotion || !('IntersectionObserver' in window)) {
     revealItems.forEach((el) => el.classList.add('is-visible'));
   } else {
@@ -708,12 +722,27 @@
     revealItems.forEach((el) => observer.observe(el));
 
     window.addEventListener('hashchange', () => {
+      ty = window.scrollY;
+      sy = window.scrollY;
       revealItems.forEach((el) => {
         const rect = el.getBoundingClientRect();
         if (rect.top < window.innerHeight + 120) {
           el.classList.add('is-visible');
           observer.unobserve(el);
         }
+      });
+    });
+
+    document.querySelectorAll('a[href^="#"]:not([data-jump])').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const id = link.getAttribute('href').slice(1);
+        const targetEl = id ? document.getElementById(id) : null;
+        if (!targetEl) return;
+        e.preventDefault();
+        const dest = Math.max(0, targetEl.getBoundingClientRect().top + window.scrollY - 86 * nUnit);
+        ty = dest;
+        sy = dest;
+        window.scrollTo({ top: dest, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
       });
     });
   }

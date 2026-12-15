@@ -125,6 +125,16 @@ button {
   align-items: center;
   justify-content: space-between;
   pointer-events: none;
+  transition: background-color 0.25s var(--ease-out);
+}
+
+body.solid-nav .site-nav {
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+}
+
+body.solid-nav.dark-nav .site-nav {
+  background-color: rgba(38, 34, 90, 0.96);
 }
 
 .site-nav > * {
@@ -612,7 +622,7 @@ body.dark-nav .nav-toggle {
   position: absolute;
   inset: 0;
   z-index: 8;
-  background-color: var(--dark);
+  background-color: var(--surface-warm);
   opacity: 0;
   pointer-events: none;
 }
@@ -664,6 +674,7 @@ main {
 .section {
   padding-block: var(--section-gap);
   background-color: var(--bg-white);
+  scroll-margin-top: 90px;
 }
 
 .section-warm {
