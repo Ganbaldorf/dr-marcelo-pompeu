@@ -425,6 +425,7 @@
     });
   });
 
+  const bookingEl = document.getElementById('agendamento');
   const startTime = performance.now();
   let lastFrame = startTime;
   let skyDisplayProgress = 0;
@@ -673,7 +674,9 @@
     blackoutLayer.style.opacity = String(blackout);
 
     const inBlackout = p > 0.985 && sy < storyTop + storySpan + H * 0.4;
-    document.body.classList.toggle('dark-nav', inBlackout);
+    const bookingRect = bookingEl ? bookingEl.getBoundingClientRect() : null;
+    const inBooking = bookingRect ? bookingRect.top < navH && bookingRect.bottom > 20 : false;
+    document.body.classList.toggle('dark-nav', inBlackout || inBooking);
 
     requestAnimationFrame(tick);
   }
