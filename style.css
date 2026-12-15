@@ -129,12 +129,13 @@ button {
 }
 
 body.solid-nav .site-nav {
-  background-color: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(8px);
+  background-color: #FFFFFF;
+  box-shadow: 0 1px 0 rgba(31, 36, 48, 0.06);
 }
 
 body.solid-nav.dark-nav .site-nav {
-  background-color: rgba(38, 34, 90, 0.96);
+  background-color: #26225A;
+  box-shadow: none;
 }
 
 .site-nav > * {

@@ -671,10 +671,10 @@
 
     skyCamera.style.transform = `translate3d(-50%, calc(-50% + ${bob}px), 0) perspective(900px) rotateY(${yawDeg}deg) scale(${camScale})`;
 
-    const blackout = clamp((q - 0.45) / 0.4, 0, 1);
+    const blackout = Math.max(clamp((q - 0.45) / 0.4, 0, 1), clamp((p - 0.95) / 0.04, 0, 1));
     blackoutLayer.style.opacity = String(blackout);
 
-    const pastStory = sy > storyTop + storySpan + H * 0.15;
+    const pastStory = sy >= storyTop + storySpan - 40;
     const bookingRect = bookingEl ? bookingEl.getBoundingClientRect() : null;
     const inBooking = bookingRect ? bookingRect.top < navH && bookingRect.bottom > 20 : false;
     document.body.classList.toggle('solid-nav', pastStory);
@@ -742,6 +742,7 @@
         const dest = Math.max(0, targetEl.getBoundingClientRect().top + window.scrollY - 86 * nUnit);
         ty = dest;
         sy = dest;
+        targetEl.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-visible'));
         window.scrollTo({ top: dest, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
       });
     });
