@@ -1120,24 +1120,78 @@ main {
 }
 
 /* Saiba mais / Site Oficial */
-.portal-banner {
+.section-portal {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(64px, 8vw, 108px);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFF9F4 52%, #FFE5D3 100%);
+}
+
+.portal-motion-glow {
+  position: absolute;
+  left: 50%;
+  bottom: -140px;
+  width: min(920px, 120vw);
+  height: 360px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(246, 152, 98, 0.34) 0%, rgba(255, 198, 160, 0.16) 50%, rgba(255, 255, 255, 0) 75%);
+  pointer-events: none;
+  animation: portalGlow 7s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+@keyframes portalGlow {
+  0% {
+    transform: translateX(-50%) translateY(14px) scale(0.96);
+    opacity: 0.72;
+  }
+  100% {
+    transform: translateX(-50%) translateY(-10px) scale(1.06);
+    opacity: 1;
+  }
+}
+
+.portal-stage {
+  position: relative;
+  z-index: 1;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px 48px;
+  text-align: center;
 }
 
-.portal-banner .section-title {
-  max-width: 22ch;
+.portal-logo {
+  height: 52px;
+  width: auto;
+  object-fit: contain;
+  margin-bottom: 24px;
 }
 
-.portal-banner .section-intro {
-  margin-top: 14px;
+.portal-title {
+  max-width: 24ch;
+}
+
+.portal-intro {
+  margin-top: 16px;
+  max-width: 48ch;
 }
 
 .portal-cta {
-  flex-shrink: 0;
+  margin-top: 30px;
+}
+
+.btn-portal {
+  gap: 10px;
+}
+
+.btn-portal svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.25s var(--ease-out);
+}
+
+.btn-portal:hover svg {
+  transform: translateX(4px);
 }
 
 /* Footer */
@@ -1288,6 +1342,10 @@ main {
 
   .pinned-stage {
     position: relative;
+  }
+
+  .portal-motion-glow {
+    animation: none;
   }
 
   .js-ready [data-reveal] {
