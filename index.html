@@ -4,161 +4,185 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dr. Marcelo Pompeu | Dermatologia e Manejo de Complicações em Brasília</title>
-  <meta name="description" content="Dr. Marcelo Faro Pompeu, dermatologista titular SBD/SBCD e Mestre pela UnB. Atendimento em Brasília para complicações estéticas.">
+  <meta name="description" content="Dr. Marcelo Faro Pompeu, dermatologista titular SBD/SBCD e Mestre pela UnB. Atendimento em Brasília para tratamento seguro de complicações estéticas.">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
 
-  <!-- Hero Full-Bleed com Carrossel de 4 Complicações + Scroll Fade -->
-  <section class="hero-stage" id="heroStage">
-    <div class="hero-slides" aria-hidden="true">
-      <div class="hero-slide is-active" style="background-image: url('assets/complications-grid-a.jpg'); background-position: 0% 0%;"></div>
-      <div class="hero-slide" style="background-image: url('assets/complications-grid-a.jpg'); background-position: 100% 0%;"></div>
-      <div class="hero-slide" style="background-image: url('assets/complications-grid-a.jpg'); background-position: 0% 100%;"></div>
-      <div class="hero-slide" style="background-image: url('assets/complications-grid-b.jpg'); background-position: 0% 100%;"></div>
-    </div>
-    <div class="hero-scrim" aria-hidden="true"></div>
-    <div class="hero-fade-veil" id="heroFadeVeil" aria-hidden="true"></div>
+  <!-- Header fixo claro estilo consultório médico -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#topo" class="brand-link" aria-label="Dr. Marcelo Pompeu Início">
+        <img
+          src="assets/marcelo-pompeu-logo.png"
+          alt="Dr. Marcelo Pompeu Dermatologia"
+          class="brand-logo"
+          width="160"
+          height="40"
+        >
+      </a>
 
-    <header class="hero-nav-wrap">
-      <div class="container hero-nav-inner">
-        <nav class="hero-nav" aria-label="Navegação principal">
-          <a href="#sobre">Especialista</a>
-          <a href="#condicoes">Procedimentos</a>
-          <a href="#diagnostico">Diagnóstico</a>
-          <a href="#triagem">Triagem</a>
-          <a href="#duvidas">Dúvidas</a>
-          <a href="#agendamento">Contato</a>
-        </nav>
+      <nav class="header-nav" aria-label="Navegação principal">
+        <a href="#condicoes">Tratamentos</a>
+        <a href="#etapas">Como funciona</a>
+        <a href="#triagem">Triagem</a>
+        <a href="#sobre">Dr. Marcelo</a>
+        <a href="#duvidas">Dúvidas</a>
+      </nav>
 
-        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu">
-          <span>Menu</span>
-        </button>
-      </div>
-
-      <div id="mobile-menu" class="mobile-menu" hidden>
-        <nav aria-label="Menu móvel">
-          <a href="#sobre">Especialista</a>
-          <a href="#condicoes">Procedimentos</a>
-          <a href="#diagnostico">Diagnóstico</a>
-          <a href="#triagem">Triagem</a>
-          <a href="#duvidas">Dúvidas</a>
-          <a href="#agendamento">Contato</a>
-          <a
-            href="https://api.whatsapp.com/send?phone=5561985493951&text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-primary"
-          >
-            Agendar pelo WhatsApp
-          </a>
-        </nav>
-      </div>
-    </header>
-
-    <div class="container hero-center" id="heroContent">
-      <img
-        src="assets/marcelo-pompeu-logo-branco.png"
-        alt="Dr. Marcelo Pompeu Dermatologia"
-        class="hero-logo"
-        width="260"
-        height="64"
-      >
-      <h1 class="hero-title">Reparo seguro para complicações estéticas.</h1>
-      <p class="hero-subtitle">
-        Precisão dermatológica em Brasília com o Dr. Marcelo Pompeu.
-      </p>
-      <div class="hero-actions">
-        <a href="#triagem" class="btn btn-primary">Avaliar meu caso</a>
+      <div class="header-contacts">
         <a
           href="https://api.whatsapp.com/send?phone=5561985493951&text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20com%20o%20Dr.%20Marcelo%20Pompeu."
           target="_blank"
           rel="noopener noreferrer"
-          class="btn btn-ghost"
+          class="header-phone"
         >
-          WhatsApp direto
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span>(61) 98549-3951</span>
         </a>
-      </div>
-
-      <div class="hero-carousel-controls" role="tablist" aria-label="Galeria de complicações tratáveis">
-        <button type="button" class="carousel-pill is-active" data-slide="0" role="tab" aria-selected="true" aria-label="Slide 1: Vascular">
-          Vascular
-        </button>
-        <button type="button" class="carousel-pill" data-slide="1" role="tab" aria-selected="false" aria-label="Slide 2: Labial">
-          Labial
-        </button>
-        <button type="button" class="carousel-pill" data-slide="2" role="tab" aria-selected="false" aria-label="Slide 3: Olheiras">
-          Olheiras
-        </button>
-        <button type="button" class="carousel-pill" data-slide="3" role="tab" aria-selected="false" aria-label="Slide 4: Pós-laser">
-          Pós-laser
+        <a href="tel:+556133512330" class="header-phone header-phone-tel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>(61) 3351-2330</span>
+        </a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu">
+          <span>Menu</span>
         </button>
       </div>
     </div>
-  </section>
+
+    <div id="mobile-menu" class="mobile-menu" hidden>
+      <nav aria-label="Menu móvel">
+        <a href="#condicoes">Tratamentos</a>
+        <a href="#etapas">Como funciona</a>
+        <a href="#triagem">Triagem de urgência</a>
+        <a href="#sobre">Dr. Marcelo Pompeu</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a href="#agendamento">Contato e endereço</a>
+        <a
+          href="https://api.whatsapp.com/send?phone=5561985493951&text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+        >
+          Agendar pelo WhatsApp
+        </a>
+      </nav>
+    </div>
+  </header>
 
   <main id="conteudo">
-    <!-- Sobre o Especialista -->
-    <section id="sobre" class="section section-warm">
-      <div class="container manifesto-grid">
-        <div class="manifesto-copy">
-          <h2 class="section-title" data-reveal>
-            Segurança e proporção de volta à sua pele.
-          </h2>
-          <p class="lead-editorial" data-reveal>
-            Intercorrências estéticas exigem diagnóstico técnico claro, nunca pressa ou improviso.
+    <!-- 1. Hero Split Editorial (baseado em barbaramoura.com.br) -->
+    <section id="topo" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="doctor-badge">
+            <img
+              src="assets/dr-marcelo-pompeu.jpg"
+              alt="Dr. Marcelo Pompeu"
+              class="doctor-avatar"
+              width="48"
+              height="48"
+            >
+            <div>
+              <strong>Dr. Marcelo Faro Pompeu</strong>
+              <span>Mestre UnB · Titular SBD e SBCD</span>
+            </div>
+          </div>
+
+          <h1 class="hero-title">
+            Reparo seguro para <em>complicações estéticas</em>
+          </h1>
+
+          <p class="hero-lead">
+            Dermatologia com critério médico em Brasília. Oclusões vasculares, nódulos, assimetrias e lesões pós-procedimento têm tratamento com diagnóstico antes de qualquer intervenção.
           </p>
-          <ul class="icon-bullets" data-reveal>
-            <li>
-              <span class="bullet-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6 6 .9-4.5 4.4 1 6.2L12 16.6 6.5 19.5l1-6.2L3 8.9 9 8z"/></svg>
-              </span>
-              <span><strong>Mestre em Dermatologia</strong> pela Faculdade de Medicina da UnB</span>
-            </li>
-            <li>
-              <span class="bullet-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-              </span>
-              <span><strong>Membro Titular</strong> da SBD e da SBCD (Cirurgia Dermatológica)</span>
-            </li>
-            <li>
-              <span class="bullet-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-              </span>
-              <span><strong>Atuação dedicada</strong> ao reparo de preenchimentos, bioestimuladores e lasers</span>
-            </li>
-          </ul>
+
+          <div class="hero-cta-wrap">
+            <a
+              href="https://api.whatsapp.com/send?phone=5561985493951&text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20com%20o%20Dr.%20Marcelo%20Pompeu."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary btn-arrow"
+            >
+              <span>Agendar avaliação com o Dr.</span>
+              <span class="btn-circle" aria-hidden="true">→</span>
+            </a>
+            <a href="#triagem" class="btn-text-link">Fazer triagem rápida de urgência</a>
+          </div>
+
+          <p class="hero-meta">
+            Atendimento em <strong>Brasília</strong> · Encaixe prioritário para casos agudos
+          </p>
         </div>
 
-        <figure class="portrait-card" data-reveal>
+        <div class="hero-media">
           <img
             src="assets/dr-marcelo-pompeu.jpg"
             alt="Dr. Marcelo Faro Pompeu, médico dermatologista em Brasília"
-            width="1000"
-            height="1100"
+            width="900"
+            height="1080"
             loading="eager"
           >
-        </figure>
+        </div>
       </div>
     </section>
 
-    <!-- Procedimentos e Condições Tratadas -->
+    <!-- 2. Bloco Escuro de Critério Médico + Mosaico Visual -->
+    <section class="section section-tight">
+      <div class="container">
+        <div class="manifesto-card">
+          <div class="manifesto-collage" aria-hidden="true">
+            <div class="collage-tile" style="background-image: url('assets/complications-grid-a.jpg'); background-position: 0% 0%;"></div>
+            <div class="collage-tile" style="background-image: url('assets/complications-grid-a.jpg'); background-position: 100% 0%;"></div>
+            <div class="collage-tile" style="background-image: url('assets/complications-grid-b.jpg'); background-position: 0% 100%;"></div>
+          </div>
+
+          <div class="manifesto-content">
+            <img
+              src="assets/marcelo-pompeu-logo-branco.png"
+              alt="Dr. Marcelo Pompeu Dermatologia"
+              class="manifesto-logo"
+              width="176"
+              height="44"
+            >
+            <p class="eyebrow">Diagnóstico antes de qualquer procedimento</p>
+            <h2 class="serif-heading serif-heading-light">
+              Reversão não é sorte. <em>É critério médico.</em>
+            </h2>
+            <p class="manifesto-text">
+              O erro mais comum diante de uma intercorrência é aplicar enzimas ou novos produtos sem enxergar o plano anatômico. Aqui, cada decisão é médica e preserva a sua fisionomia.
+            </p>
+            <a
+              href="https://api.whatsapp.com/send?phone=5561985493951&text=Ol%C3%A1%2C%20preciso%20de%20avalia%C3%A7%C3%A3o%20dermatol%C3%B3gica%20para%20uma%20intercorr%C3%AAncia."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-inverse btn-arrow"
+            >
+              <span>Agendar avaliação prioritária</span>
+              <span class="btn-circle btn-circle-dark" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Tratamentos / Complicações (cards com ícones, bullets e hover) -->
     <section id="condicoes" class="section">
       <div class="container">
-        <div class="section-head" data-reveal>
-          <h2 class="section-title">Procedimentos e complicações tratadas.</h2>
-          <p class="section-intro">
-            Condutas médicas direcionadas para cada tipo de intercorrência cutânea ou estética.
-          </p>
+        <div class="section-header-center">
+          <p class="eyebrow eyebrow-dark">Conheça os tratamentos</p>
+          <h2 class="serif-heading">
+            <em>Cada queixa pede um caminho.</em> A consulta define o seu.
+          </h2>
         </div>
 
         <div class="conditions-grid">
-          <article class="soft-card" data-reveal>
+          <article class="soft-card">
             <div class="card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-4.35-6-10a6 6 0 1 1 12 0c0 5.65-6 10-6 10z"/><path d="M12 8v5"/><path d="M9.5 10.5h5"/></svg>
             </div>
@@ -169,7 +193,7 @@
             </ul>
           </article>
 
-          <article class="soft-card" data-reveal>
+          <article class="soft-card">
             <div class="card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/><circle cx="11" cy="11" r="2.5"/></svg>
             </div>
@@ -180,7 +204,7 @@
             </ul>
           </article>
 
-          <article class="soft-card" data-reveal>
+          <article class="soft-card">
             <div class="card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 3l3 3-9 9-4 1 1-4 9-9z"/><path d="M3 21h18"/></svg>
             </div>
@@ -191,7 +215,7 @@
             </ul>
           </article>
 
-          <article class="soft-card" data-reveal>
+          <article class="soft-card">
             <div class="card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
             </div>
@@ -202,7 +226,7 @@
             </ul>
           </article>
 
-          <article class="soft-card" data-reveal>
+          <article class="soft-card">
             <div class="card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16c4-8 12-8 16 0"/><path d="M7 19h10"/></svg>
             </div>
@@ -213,7 +237,7 @@
             </ul>
           </article>
 
-          <article class="soft-card soft-card-accent" data-reveal>
+          <article class="soft-card soft-card-accent">
             <div class="card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
             </div>
@@ -227,53 +251,69 @@
       </div>
     </section>
 
-    <!-- Diagnóstico por Imagem -->
-    <section id="diagnostico" class="section section-warm">
-      <div class="container diagnostics-grid">
-        <figure class="rounded-media" data-reveal>
-          <img
-            src="assets/ultrasound-diagnostics.jpg"
-            alt="Transdutor de ultrassom dermatológico de alta frequência ao lado de frascos estéreis"
-            width="1080"
-            height="810"
-            loading="lazy"
-          >
-        </figure>
+    <!-- 4. Como funciona (4 etapas claras + imagem diagnóstica) -->
+    <section id="etapas" class="section section-surface">
+      <div class="container">
+        <div class="steps-head">
+          <div>
+            <p class="eyebrow eyebrow-dark">Como funciona</p>
+            <h2 class="serif-heading">
+              Da primeira consulta ao reparo, <em>com previsibilidade.</em>
+            </h2>
+          </div>
+          <figure class="steps-thumb">
+            <img
+              src="assets/ultrasound-diagnostics.jpg"
+              alt="Transdutor de ultrassom dermatológico de alta frequência"
+              width="520"
+              height="360"
+              loading="lazy"
+            >
+          </figure>
+        </div>
 
-        <div class="diagnostics-copy">
-          <h2 class="section-title" data-reveal>Enxergar antes de intervir.</h2>
-          <p class="lead-editorial" data-reveal>
-            Aplicar enzimas às cegas aumenta o trauma. O exame anatômico guia cada passo com segurança.
-          </p>
-          <ul class="icon-bullets" data-reveal>
-            <li>
-              <span class="bullet-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 13l3-3 3 2 4-4"/></svg>
-              </span>
-              <span><strong>Identificação do material:</strong> diferencia ácido hialurônico, bioestimuladores e polímeros permanentes.</span>
-            </li>
-            <li>
-              <span class="bullet-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
-              </span>
-              <span><strong>Aplicação seletiva:</strong> mapeia a profundidade exata para poupar o tecido saudável.</span>
-            </li>
-          </ul>
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-tag">Etapa 01</span>
+            <h3>Consulta</h3>
+            <p>Análise detalhada da pele e do histórico do procedimento para alinhar conduta com honestidade.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-tag">Etapa 02</span>
+            <h3>Mapeamento</h3>
+            <p>Identificação do material e da profundidade exata antes de aplicar enzimas ou medicações.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-tag">Etapa 03</span>
+            <h3>Intervenção</h3>
+            <p>Dissolução seletiva, controle inflamatório ou reparo realizado em consultório com segurança.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-tag">Etapa 04</span>
+            <h3>Acompanhamento</h3>
+            <p>Monitoramento da evolução até a recuperação completa da textura e do contorno natural.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Triagem Interativa -->
+    <!-- 5. Triagem Interativa (One Live Thing) -->
     <section id="triagem" class="section">
       <div class="container">
         <div class="triage-header">
-          <h2 class="section-title" data-reveal>Triagem inicial.</h2>
-          <p class="section-intro" data-reveal>
-            Selecione o sinal e o tempo do procedimento para enviar seu resumo direto no WhatsApp.
+          <div>
+            <p class="eyebrow eyebrow-dark">Triagem inicial</p>
+            <h2 class="serif-heading">Avalie a <em>prioridade do seu caso</em></h2>
+          </div>
+          <p class="section-intro">
+            Selecione o sinal principal e o tempo desde o procedimento para enviar o resumo direto no WhatsApp.
           </p>
         </div>
 
-        <div class="triage-panel" data-reveal>
+        <div class="triage-panel">
           <div class="triage-controls">
             <fieldset class="triage-group">
               <legend>Qual é o sinal principal?</legend>
@@ -343,17 +383,61 @@
       </div>
     </section>
 
-    <!-- Perguntas Frequentes -->
-    <section id="duvidas" class="section section-warm">
-      <div class="container split-faq">
-        <div class="split-aside">
-          <h2 class="section-title" data-reveal>Dúvidas rápidas.</h2>
-          <p class="section-intro" data-reveal>
-            O essencial sobre reversão e prazos de atendimento.
+    <!-- 6. Sobre o Dr. Marcelo + Dúvidas Frequentes -->
+    <section id="sobre" class="section section-surface">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <p class="eyebrow eyebrow-dark">Conheça o médico</p>
+          <h2 class="serif-heading">
+            Um pouco sobre quem vai cuidar <em>de você</em>
+          </h2>
+          <p class="about-lead">
+            Médico dermatologista em Brasília, o Dr. Marcelo Faro Pompeu une sólida formação acadêmica à condução segura de casos complexos e segunda opinião técnica.
           </p>
+          <ul class="icon-bullets">
+            <li>
+              <span class="bullet-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6 6 .9-4.5 4.4 1 6.2L12 16.6 6.5 19.5l1-6.2L3 8.9 9 8z"/></svg>
+              </span>
+              <span><strong>Mestre em Dermatologia</strong> pela Faculdade de Medicina da UnB</span>
+            </li>
+            <li>
+              <span class="bullet-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+              </span>
+              <span><strong>Membro Titular</strong> da SBD e da SBCD (Cirurgia Dermatológica)</span>
+            </li>
+            <li>
+              <span class="bullet-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              </span>
+              <span><strong>Especialização</strong> em Clínica Médica (HRC-DF) e Dermatologia (HRAN-DF)</span>
+            </li>
+          </ul>
         </div>
 
-        <div class="faq-list" data-reveal>
+        <figure class="about-media">
+          <img
+            src="assets/hero-clinic.jpg"
+            alt="Consultório dermatológico claro em Brasília"
+            width="960"
+            height="720"
+            loading="lazy"
+          >
+        </figure>
+      </div>
+    </section>
+
+    <section id="duvidas" class="section">
+      <div class="container split-faq">
+        <div>
+          <p class="eyebrow eyebrow-dark">Dúvidas frequentes</p>
+          <h2 class="serif-heading">
+            O que todo paciente pergunta <em>antes de agendar.</em>
+          </h2>
+        </div>
+
+        <div class="faq-list">
           <details class="faq-item" open>
             <summary>Trata procedimentos feitos em outra clínica?</summary>
             <p>
@@ -378,17 +462,19 @@
       </div>
     </section>
 
-    <!-- Agendamento -->
+    <!-- 7. Agendamento em Brasília -->
     <section id="agendamento" class="section section-brand">
       <div class="container booking-grid">
         <div>
-          <h2 class="section-title" data-reveal>Agende sua avaliação em Brasília.</h2>
-          <p class="booking-lead" data-reveal>
+          <h2 class="serif-heading serif-heading-light">
+            Agende sua avaliação em <em>Brasília.</em>
+          </h2>
+          <p class="booking-lead">
             Canal direto para consultas e encaixes prioritários.
           </p>
         </div>
 
-        <div class="booking-details" data-reveal>
+        <div class="booking-details">
           <dl class="booking-meta">
             <div>
               <dt>Consultório</dt>
@@ -413,10 +499,10 @@
       </div>
     </section>
 
-    <!-- Saiba mais / Site Oficial -->
+    <!-- 8. Saiba mais / Site Oficial (com logo, degradê branco-laranja e motion) -->
     <section id="site-oficial" class="section section-portal">
       <div class="portal-motion-glow" aria-hidden="true"></div>
-      <div class="container portal-stage" data-reveal>
+      <div class="container portal-stage">
         <img
           src="assets/marcelo-pompeu-logo.png"
           alt="Dr. Marcelo Pompeu Dermatologia"
@@ -424,8 +510,8 @@
           width="210"
           height="52"
         >
-        <h2 class="section-title portal-title">Quer saber mais sobre o mundo da dermatologia?</h2>
-        <p class="section-intro portal-intro">
+        <h2 class="serif-heading portal-title">Quer saber mais sobre o mundo da dermatologia?</h2>
+        <p class="portal-intro">
           Acesse artigos, tecnologias e todos os tratamentos clínicos, cirúrgicos e estéticos no site oficial do Dr. Marcelo Pompeu.
         </p>
         <div class="portal-cta">
@@ -451,14 +537,14 @@
         src="assets/marcelo-pompeu-logo.png"
         alt="Dr. Marcelo Pompeu Dermatologia"
         class="footer-logo"
-        width="168"
-        height="42"
+        width="160"
+        height="40"
       >
       <span>@marcelopompeudermatologia</span>
-      <a href="#heroStage">Voltar ao topo</a>
+      <a href="#topo">Voltar ao topo</a>
     </div>
   </footer>
 
-  <script src="js/main.js?v=2" defer></script>
+  <script src="js/main.js?v=3" defer></script>
 </body>
 </html>

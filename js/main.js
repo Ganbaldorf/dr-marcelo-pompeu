@@ -1,123 +1,5 @@
 (function () {
-  const root = document.documentElement;
-  root.classList.add('js-ready');
-
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-
-  /* =========================================================
-     1. Hero 4-Image Complication Carousel
-     ========================================================= */
-  const slides = Array.from(document.querySelectorAll('.hero-slide'));
-  const pills = Array.from(document.querySelectorAll('.carousel-pill'));
-  let activeSlide = 0;
-  let carouselTimer = null;
-
-  function showSlide(index) {
-    if (!slides.length) return;
-    activeSlide = ((index % slides.length) + slides.length) % slides.length;
-    slides.forEach((s, i) => s.classList.toggle('is-active', i === activeSlide));
-    pills.forEach((p, i) => {
-      const isCurrent = i === activeSlide;
-      p.classList.toggle('is-active', isCurrent);
-      p.setAttribute('aria-selected', String(isCurrent));
-    });
-  }
-
-  function startCarousel() {
-    if (prefersReducedMotion || slides.length < 2) return;
-    stopCarousel();
-    carouselTimer = setInterval(() => showSlide(activeSlide + 1), 4200);
-  }
-
-  function stopCarousel() {
-    if (carouselTimer) {
-      clearInterval(carouselTimer);
-      carouselTimer = null;
-    }
-  }
-
-  pills.forEach((pill, i) => {
-    pill.addEventListener('click', () => {
-      showSlide(i);
-      startCarousel();
-    });
-  });
-
-  startCarousel();
-
-  /* =========================================================
-     2. Smooth Scroll Fade from Hero Carousel into the Site
-     ========================================================= */
-  const heroStage = document.getElementById('heroStage');
-  const heroFadeVeil = document.getElementById('heroFadeVeil');
-  const heroContent = document.getElementById('heroContent');
-
-  function updateHeroScrollFade() {
-    if (!heroStage || !heroFadeVeil || !heroContent) return;
-    if (prefersReducedMotion) {
-      heroFadeVeil.style.opacity = '0';
-      heroContent.style.opacity = '1';
-      heroContent.style.transform = 'none';
-      return;
-    }
-    const h = Math.max(1, heroStage.offsetHeight);
-    const progress = clamp(window.scrollY / (h * 0.72), 0, 1);
-    heroFadeVeil.style.opacity = String(progress);
-    heroContent.style.opacity = String(clamp(1 - progress * 1.25, 0, 1));
-    heroContent.style.transform = `translateY(${progress * 28}px)`;
-  }
-
-  let rafPending = false;
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (rafPending) return;
-      rafPending = true;
-      requestAnimationFrame(() => {
-        updateHeroScrollFade();
-        rafPending = false;
-      });
-    },
-    { passive: true }
-  );
-  window.addEventListener('resize', updateHeroScrollFade);
-  updateHeroScrollFade();
-
-  /* =========================================================
-     3. Section Reveal + Mobile Menu
-     ========================================================= */
-  const revealItems = Array.from(document.querySelectorAll('[data-reveal]'));
-  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-    revealItems.forEach((el) => el.classList.add('is-visible'));
-  } else {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const siblings = Array.from(entry.target.parentElement?.querySelectorAll('[data-reveal]') || []);
-          const index = Math.max(0, siblings.indexOf(entry.target));
-          entry.target.style.transitionDelay = `${Math.min(index * 45, 180)}ms`;
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.01, rootMargin: '80px 0px 80px 0px' }
-    );
-
-    revealItems.forEach((el) => observer.observe(el));
-
-    window.addEventListener('hashchange', () => {
-      revealItems.forEach((el) => {
-        const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight + 120) {
-          el.classList.add('is-visible');
-          observer.unobserve(el);
-        }
-      });
-    });
-  }
-
+  // Mobile menu
   const navToggle = document.querySelector('.nav-toggle');
   const mobileMenu = document.getElementById('mobile-menu');
   if (navToggle && mobileMenu) {
@@ -126,6 +8,7 @@
       navToggle.setAttribute('aria-expanded', String(!isOpen));
       mobileMenu.hidden = isOpen;
     });
+
     mobileMenu.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => {
         navToggle.setAttribute('aria-expanded', 'false');
@@ -134,9 +17,7 @@
     });
   }
 
-  /* =========================================================
-     4. Interactive Clinical Triage (WhatsApp)
-     ========================================================= */
+  // Interactive clinical triage (WhatsApp)
   const symptomButtons = Array.from(document.querySelectorAll('[data-symptom]'));
   const timingButtons = Array.from(document.querySelectorAll('[data-timing]'));
   const priorityEl = document.getElementById('triage-priority');
