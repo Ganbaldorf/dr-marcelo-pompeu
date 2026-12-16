@@ -7,6 +7,9 @@
   --accent: #26225A;
   --accent-hover: #1B1842;
   --accent-soft: #EDEBF6;
+  --warm-orange: #E58D52;
+  --warm-peach: #F7C59F;
+  --warm-glow: #FFD7BA;
   --on-accent: #FFFFFF;
 
   --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
@@ -297,9 +300,11 @@ button {
   text-underline-offset: 4px;
 }
 
-/* 1. Hero Split Editorial (Bárbara Moura structure) */
+/* 1. Hero Split Editorial */
 .hero {
-  background: linear-gradient(180deg, #F3F2F0 0%, #FAF9F7 100%);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #FAF7F4 0%, #FFFFFF 55%, #FFF2E8 100%);
   padding-block: clamp(32px, 5vw, 64px);
 }
 
@@ -406,29 +411,98 @@ button {
   color: var(--on-accent);
 }
 
-/* 2. Dark Manifesto Card */
+/* 2. Manifesto Card (Jovial com degradê do laranja da logo) */
 .manifesto-card {
-  background-color: var(--accent);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #211D52 0%, #2C2768 54%, #573B68 82%, #A86352 100%);
   color: var(--on-accent);
-  border-radius: 24px;
-  padding: clamp(28px, 4vw, 52px);
+  border-radius: 28px;
+  padding: clamp(32px, 4.5vw, 56px);
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: clamp(28px, 4vw, 56px);
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(32px, 4.5vw, 60px);
   align-items: center;
+}
+
+.manifesto-card::before {
+  content: "";
+  position: absolute;
+  left: -12%;
+  bottom: -35%;
+  width: 65%;
+  height: 90%;
+  background: radial-gradient(circle, rgba(229, 141, 82, 0.36) 0%, rgba(247, 197, 159, 0.12) 48%, rgba(38, 34, 90, 0) 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.manifesto-collage,
+.manifesto-content {
+  position: relative;
+  z-index: 1;
 }
 
 .manifesto-collage {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  gap: 14px;
+  align-items: center;
+  padding-block: 10px;
 }
 
 .collage-tile {
   aspect-ratio: 3 / 4;
-  border-radius: 14px;
+  border-radius: 18px;
   background-size: 200% 200%;
   background-repeat: no-repeat;
+  box-shadow: 0 18px 36px rgba(14, 12, 36, 0.34);
+  border: 1px solid rgba(255, 215, 186, 0.28);
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+}
+
+.collage-tile:nth-child(1) {
+  transform: translateY(-10px) rotate(-2.5deg);
+}
+
+.collage-tile:nth-child(2) {
+  transform: translateY(6px) scale(1.05);
+  border-color: rgba(247, 197, 159, 0.55);
+}
+
+.collage-tile:nth-child(3) {
+  transform: translateY(-4px) rotate(2.5deg);
+}
+
+.manifesto-card:hover .collage-tile:nth-child(1) {
+  transform: translateY(-14px) rotate(-3.5deg);
+}
+
+.manifesto-card:hover .collage-tile:nth-child(2) {
+  transform: translateY(2px) scale(1.08);
+}
+
+.manifesto-card:hover .collage-tile:nth-child(3) {
+  transform: translateY(-8px) rotate(3.5deg);
+}
+
+.manifesto-content .eyebrow {
+  color: var(--warm-peach);
+}
+
+.manifesto-content .serif-heading-light em {
+  background: linear-gradient(90deg, #FFFFFF 0%, #FFD7BA 55%, #F2A872 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.manifesto-content .btn-inverse {
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFF2E8 100%);
+}
+
+.manifesto-content .btn-circle-dark {
+  background: linear-gradient(135deg, #26225A 0%, #E58D52 100%);
 }
 
 .manifesto-logo {
@@ -565,9 +639,9 @@ button {
   display: inline-block;
   font-size: 12px;
   font-weight: 600;
-  color: var(--accent);
-  background-color: var(--accent-soft);
-  padding: 4px 10px;
+  color: #8A441D;
+  background: linear-gradient(135deg, #FFF1E6 0%, #FFE0C8 100%);
+  padding: 4px 12px;
   border-radius: var(--radius-pill);
   margin-bottom: 14px;
 }
