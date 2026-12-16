@@ -871,10 +871,10 @@ button {
   text-underline-offset: 4px;
 }
 
-/* Motion layer */
+/* Motion layer (sempre visível para evitar seções em branco ao pular) */
 .js-ready [data-reveal] {
-  opacity: 0;
-  transform: translateY(12px);
+  opacity: 1;
+  transform: none;
   transition: opacity 0.42s var(--ease-out), transform 0.42s var(--ease-out);
 }
 
