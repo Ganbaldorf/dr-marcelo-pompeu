@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
@@ -136,10 +136,36 @@
     <section class="section section-tight">
       <div class="container">
         <div class="manifesto-card">
-          <div class="manifesto-collage" aria-hidden="true">
-            <div class="collage-tile" style="background-image: url('assets/complications-grid-a.jpg'); background-position: 0% 0%;"></div>
-            <div class="collage-tile" style="background-image: url('assets/complications-grid-a.jpg'); background-position: 100% 0%;"></div>
-            <div class="collage-tile" style="background-image: url('assets/complications-grid-b.jpg'); background-position: 0% 100%;"></div>
+          <div class="manifesto-slider" id="manifestoSlider" aria-roledescription="carousel" aria-label="Exemplos de complicações estéticas tratadas">
+            <div class="slider-viewport">
+              <div class="slider-slide is-active" style="background-image: url('assets/complications-grid-a.jpg'); background-position: 0% 0%;">
+                <span class="slider-caption">Oclusão vascular e livedo</span>
+              </div>
+              <div class="slider-slide" style="background-image: url('assets/complications-grid-a.jpg'); background-position: 100% 0%;">
+                <span class="slider-caption">Migração labial de preenchedor</span>
+              </div>
+              <div class="slider-slide" style="background-image: url('assets/complications-grid-a.jpg'); background-position: 0% 100%;">
+                <span class="slider-caption">Efeito Tyndall periorbitário</span>
+              </div>
+              <div class="slider-slide" style="background-image: url('assets/complications-grid-a.jpg'); background-position: 100% 100%;">
+                <span class="slider-caption">Mapeamento por ultrassom</span>
+              </div>
+              <div class="slider-slide" style="background-image: url('assets/complications-grid-b.jpg'); background-position: 0% 100%;">
+                <span class="slider-caption">Hiperpigmentação pós-procedimento</span>
+              </div>
+            </div>
+
+            <div class="slider-controls">
+              <button type="button" class="slider-btn" id="sliderPrev" aria-label="Imagem anterior">‹</button>
+              <div class="slider-dots" role="tablist" aria-label="Selecionar imagem">
+                <button type="button" class="slider-dot is-active" data-slide="0" role="tab" aria-selected="true" aria-label="Slide 1"></button>
+                <button type="button" class="slider-dot" data-slide="1" role="tab" aria-selected="false" aria-label="Slide 2"></button>
+                <button type="button" class="slider-dot" data-slide="2" role="tab" aria-selected="false" aria-label="Slide 3"></button>
+                <button type="button" class="slider-dot" data-slide="3" role="tab" aria-selected="false" aria-label="Slide 4"></button>
+                <button type="button" class="slider-dot" data-slide="4" role="tab" aria-selected="false" aria-label="Slide 5"></button>
+              </div>
+              <button type="button" class="slider-btn" id="sliderNext" aria-label="Próxima imagem">›</button>
+            </div>
           </div>
 
           <div class="manifesto-content">
@@ -545,6 +571,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=3" defer></script>
+  <script src="js/main.js?v=8" defer></script>
 </body>
 </html>

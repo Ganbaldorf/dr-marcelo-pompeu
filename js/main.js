@@ -17,6 +17,49 @@
     });
   }
 
+  // Manifesto complication slider
+  const sliderEl = document.getElementById('manifestoSlider');
+  if (sliderEl) {
+    const slides = Array.from(sliderEl.querySelectorAll('.slider-slide'));
+    const dots = Array.from(sliderEl.querySelectorAll('.slider-dot'));
+    const prevBtn = document.getElementById('sliderPrev');
+    const nextBtn = document.getElementById('sliderNext');
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let current = 0;
+    let timer = null;
+
+    function goTo(index) {
+      current = ((index % slides.length) + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('is-active', i === current));
+      dots.forEach((d, i) => {
+        const active = i === current;
+        d.classList.toggle('is-active', active);
+        d.setAttribute('aria-selected', String(active));
+      });
+    }
+
+    function startAuto() {
+      if (prefersReduced || slides.length < 2) return;
+      stopAuto();
+      timer = setInterval(() => goTo(current + 1), 3800);
+    }
+
+    function stopAuto() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', () => { goTo(current - 1); startAuto(); });
+    if (nextBtn) nextBtn.addEventListener('click', () => { goTo(current + 1); startAuto(); });
+    dots.forEach((dot, i) => dot.addEventListener('click', () => { goTo(i); startAuto(); }));
+
+    sliderEl.addEventListener('mouseenter', stopAuto);
+    sliderEl.addEventListener('mouseleave', startAuto);
+    startAuto();
+  }
+
   // Interactive clinical triage (WhatsApp)
   const symptomButtons = Array.from(document.querySelectorAll('[data-symptom]'));
   const timingButtons = Array.from(document.querySelectorAll('[data-timing]'));
