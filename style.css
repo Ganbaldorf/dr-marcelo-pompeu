@@ -43,8 +43,40 @@ body {
   font-size: 16px;
   line-height: 1.6;
   color: var(--ink);
-  background-color: var(--bg);
+  background-color: #FAF3EB;
   overflow-x: hidden;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    #FDF9F4 0%,
+    #F6EAE0 28%,
+    #F9D9BE 55%,
+    #F4BC92 78%,
+    #F8E6D6 100%
+  );
+  background-size: 240% 240%;
+  animation: siteBeigeOrangeFlow 18s ease-in-out infinite;
+  will-change: background-position;
+}
+
+@keyframes siteBeigeOrangeFlow {
+  0% {
+    background-position: 0% 15%;
+  }
+  50% {
+    background-position: 100% 85%;
+  }
+  100% {
+    background-position: 0% 15%;
+  }
 }
 
 img {
@@ -304,7 +336,7 @@ button {
 .hero {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #FAF7F4 0%, #FFFFFF 55%, #FFF2E8 100%);
+  background: transparent;
   padding-block: clamp(32px, 5vw, 64px);
 }
 
@@ -403,7 +435,7 @@ button {
 }
 
 .section-surface {
-  background-color: var(--surface);
+  background-color: rgba(255, 255, 255, 0.42);
 }
 
 .section-brand {
@@ -535,7 +567,7 @@ button {
 }
 
 .soft-card {
-  background-color: var(--surface);
+  background-color: rgba(255, 255, 255, 0.82);
   border-radius: var(--radius-card);
   padding: clamp(22px, 2.5vw, 30px);
   transition: background-color 0.28s var(--ease-out), color 0.28s var(--ease-out), transform 0.28s var(--ease-out);
@@ -680,7 +712,7 @@ button {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: clamp(28px, 4vw, 52px);
-  background-color: var(--surface);
+  background-color: rgba(255, 255, 255, 0.72);
   border-radius: var(--radius-card);
   padding: clamp(24px, 3.5vw, 44px);
 }
@@ -867,7 +899,7 @@ button {
 }
 
 .faq-item {
-  background-color: var(--surface);
+  background-color: rgba(255, 255, 255, 0.8);
   border-radius: var(--radius-card);
   padding: 20px 24px;
 }
@@ -945,12 +977,12 @@ button {
   margin-top: 28px;
 }
 
-/* 8. Saiba mais / Site Oficial (degradê branco -> laranja suave + motion) */
+/* 8. Saiba mais / Site Oficial (integrado ao degradê bege-laranja móvel) */
 .section-portal {
   position: relative;
   overflow: hidden;
   padding-block: clamp(64px, 8vw, 108px);
-  background: linear-gradient(180deg, #FFFFFF 0%, #FFF9F4 52%, #FFE5D3 100%);
+  background: transparent;
 }
 
 .portal-motion-glow {
@@ -1026,7 +1058,7 @@ button {
 /* Footer */
 .site-footer {
   padding-block: 30px;
-  background-color: var(--bg);
+  background-color: rgba(255, 255, 255, 0.55);
 }
 
 .footer-logo {
@@ -1126,6 +1158,7 @@ button {
     scroll-behavior: auto;
   }
 
+  body::before,
   .portal-motion-glow {
     animation: none;
   }
