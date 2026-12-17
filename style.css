@@ -825,8 +825,9 @@ button {
 
 .process-photo img {
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 4.4;
   object-fit: cover;
+  object-position: 50% 15%;
 }
 
 .process-list {
