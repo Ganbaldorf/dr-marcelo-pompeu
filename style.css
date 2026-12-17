@@ -535,7 +535,7 @@ button {
 
 .slider-viewport {
   position: relative;
-  aspect-ratio: 4 / 4.5;
+  aspect-ratio: 3 / 4;
   border-radius: 22px;
   overflow: hidden;
   border: 1px solid rgba(255, 215, 186, 0.32);
@@ -747,11 +747,22 @@ button {
   top: 102px;
 }
 
+.preview-stage {
+  background: linear-gradient(135deg, #EFECE8 0%, #F7EFE7 100%);
+  padding: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
 .preview-visual {
-  aspect-ratio: 16 / 10;
+  width: min(100%, 280px);
+  aspect-ratio: 3 / 4;
+  border-radius: 16px;
   background-size: 200% 200%;
   background-repeat: no-repeat;
-  transition: opacity 220ms var(--ease-out);
+  box-shadow: 0 14px 32px rgba(28, 32, 38, 0.12);
+  transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
 }
 
 .preview-body {
