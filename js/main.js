@@ -1,4 +1,6 @@
 (function () {
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   // Mobile menu
   const navToggle = document.querySelector('.nav-toggle');
   const mobileMenu = document.getElementById('mobile-menu');
@@ -17,31 +19,61 @@
     });
   }
 
-  // Manifesto complication slider
+  // Scroll-linked Sunset Highlight under Header
+  const headerSunset = document.getElementById('headerSunset');
+  if (headerSunset && !prefersReduced) {
+    let scrollRaf = false;
+    const syncSunset = () => {
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const pct = Math.min(100, Math.max(0, (window.scrollY / max) * 100));
+      headerSunset.style.setProperty('--scroll-pos', `${pct.toFixed(1)}%`);
+      scrollRaf = false;
+    };
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (scrollRaf) return;
+        scrollRaf = true;
+        requestAnimationFrame(syncSunset);
+      },
+      { passive: true }
+    );
+    syncSunset();
+  }
+
+  // Manifesto directional slider (Emil-style interruptible state swap)
   const sliderEl = document.getElementById('manifestoSlider');
   if (sliderEl) {
     const slides = Array.from(sliderEl.querySelectorAll('.slider-slide'));
     const dots = Array.from(sliderEl.querySelectorAll('.slider-dot'));
     const prevBtn = document.getElementById('sliderPrev');
     const nextBtn = document.getElementById('sliderNext');
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let current = 0;
     let timer = null;
 
     function goTo(index) {
-      current = ((index % slides.length) + slides.length) % slides.length;
-      slides.forEach((s, i) => s.classList.toggle('is-active', i === current));
+      const nextIdx = ((index % slides.length) + slides.length) % slides.length;
+      if (nextIdx === current) return;
+      const forward = index > current || (current === slides.length - 1 && index === 0);
+
+      slides.forEach((s, i) => {
+        s.classList.remove('is-active', 'is-prev');
+        if (i === current && forward) s.classList.add('is-prev');
+        if (i === nextIdx) s.classList.add('is-active');
+      });
+
       dots.forEach((d, i) => {
-        const active = i === current;
+        const active = i === nextIdx;
         d.classList.toggle('is-active', active);
         d.setAttribute('aria-selected', String(active));
       });
+      current = nextIdx;
     }
 
     function startAuto() {
       if (prefersReduced || slides.length < 2) return;
       stopAuto();
-      timer = setInterval(() => goTo(current + 1), 3800);
+      timer = setInterval(() => goTo(current + 1), 4200);
     }
 
     function stopAuto() {
@@ -60,9 +92,137 @@
     startAuto();
   }
 
-  // Interactive clinical triage (WhatsApp)
+  // Interactive Conditions Editorial Index
+  const conditionRows = Array.from(document.querySelectorAll('[data-cond]'));
+  const previewVisual = document.getElementById('previewVisual');
+  const previewBody = document.getElementById('previewBody');
+  const previewTag = document.getElementById('previewTag');
+  const previewTitle = document.getElementById('previewTitle');
+  const previewBullets = document.getElementById('previewBullets');
+  const previewCta = document.getElementById('previewCta');
+
+  const CONDITIONS_DATA = {
+    vascular: {
+      tag: 'Urgência vascular',
+      title: 'Oclusão vascular e isquemia',
+      img: 'assets/complications-grid-a.jpg',
+      pos: '0% 0%',
+      bullets: [
+        'Hialuronidase guiada em alta precisão',
+        'Suporte de perfusão e proteção da viabilidade da pele',
+      ],
+      msg: 'Olá, gostaria de avaliar um caso de oclusão vascular com o Dr. Marcelo Pompeu.',
+    },
+    nodulos: {
+      tag: 'Diagnóstico de depósitos',
+      title: 'Nódulos, biofilme e granulomas',
+      img: 'assets/complications-grid-a.jpg',
+      pos: '100% 100%',
+      bullets: [
+        'Diferenciação entre reação inflamatória tardia e biofilme',
+        'Remoção ou controle de bioestimuladores e PMMA',
+      ],
+      msg: 'Olá, gostaria de avaliar nódulos ou granulomas com o Dr. Marcelo Pompeu.',
+    },
+    migracao: {
+      tag: 'Dissolução seletiva',
+      title: 'Migração, assimetrias e efeito Tyndall',
+      img: 'assets/complications-grid-a.jpg',
+      pos: '100% 0%',
+      bullets: [
+        'Dissolução precisa em lábios, olheiras e terço médio',
+        'Correção sem deformar o contorno natural do rosto',
+      ],
+      msg: 'Olá, gostaria de avaliar migração de preenchedor ou efeito Tyndall com o Dr. Marcelo Pompeu.',
+    },
+    laser: {
+      tag: 'Reparo térmico e pigmentar',
+      title: 'Queimaduras pós-laser e manchas',
+      img: 'assets/complications-grid-b.jpg',
+      pos: '0% 100%',
+      bullets: [
+        'Proteção imediata da barreira cutânea pós-lesão térmica',
+        'Controle de hiperpigmentação pós-inflamatória resistente',
+      ],
+      msg: 'Olá, gostaria de avaliar queimadura ou mancha pós-laser com o Dr. Marcelo Pompeu.',
+    },
+    cicatrizes: {
+      tag: 'Cirurgia reparadora',
+      title: 'Cicatrizes, queloides e fibroses',
+      img: 'assets/complications-grid-c.jpg',
+      pos: '0% 0%',
+      bullets: [
+        'Tratamento combinado de cicatrizes hipertróficas e queloides',
+        'Reabilitação funcional e estética de fibroses complexas',
+      ],
+      msg: 'Olá, gostaria de avaliar cicatriz ou fibrose com o Dr. Marcelo Pompeu.',
+    },
+    segunda: {
+      tag: 'Parecer especializado',
+      title: 'Segunda opinião técnica',
+      img: 'assets/complications-grid-b.jpg',
+      pos: '100% 100%',
+      bullets: [
+        'Avaliação imparcial para procedimentos feitos em outro serviço',
+        'Planejamento seguro antes de qualquer nova intervenção',
+      ],
+      msg: 'Olá, gostaria de agendar uma segunda opinião médica com o Dr. Marcelo Pompeu.',
+    },
+  };
+
+  let activeCond = 'vascular';
+  let swapTimer = null;
+
+  function selectCondition(key) {
+    if (key === activeCond || !CONDITIONS_DATA[key]) return;
+    activeCond = key;
+    const data = CONDITIONS_DATA[key];
+
+    conditionRows.forEach((row) => {
+      const isMatch = row.dataset.cond === key;
+      row.classList.toggle('is-active', isMatch);
+      row.setAttribute('aria-selected', String(isMatch));
+    });
+
+    if (prefersReduced) {
+      previewVisual.style.backgroundImage = `url('${data.img}')`;
+      previewVisual.style.backgroundPosition = data.pos;
+      previewTag.textContent = data.tag;
+      previewTitle.textContent = data.title;
+      previewBullets.innerHTML = data.bullets.map((b) => `<li>${b}</li>`).join('');
+      previewCta.href = `https://api.whatsapp.com/send?phone=5561985493951&text=${encodeURIComponent(data.msg)}`;
+      return;
+    }
+
+    clearTimeout(swapTimer);
+    previewBody.classList.add('is-swapping');
+    previewVisual.classList.add('is-swapping');
+
+    swapTimer = setTimeout(() => {
+      previewVisual.style.backgroundImage = `url('${data.img}')`;
+      previewVisual.style.backgroundPosition = data.pos;
+      previewTag.textContent = data.tag;
+      previewTitle.textContent = data.title;
+      previewBullets.innerHTML = data.bullets.map((b) => `<li>${b}</li>`).join('');
+      previewCta.href = `https://api.whatsapp.com/send?phone=5561985493951&text=${encodeURIComponent(data.msg)}`;
+      previewBody.classList.remove('is-swapping');
+      previewVisual.classList.remove('is-swapping');
+    }, 110);
+  }
+
+  conditionRows.forEach((row) => {
+    row.addEventListener('click', () => selectCondition(row.dataset.cond));
+    row.addEventListener('mouseenter', () => {
+      if (window.matchMedia('(hover: hover)').matches) {
+        selectCondition(row.dataset.cond);
+      }
+    });
+  });
+
+  // Interactive clinical triage (WhatsApp) with subtle state transition
   const symptomButtons = Array.from(document.querySelectorAll('[data-symptom]'));
   const timingButtons = Array.from(document.querySelectorAll('[data-timing]'));
+  const triageResult = document.getElementById('triageResult');
   const priorityEl = document.getElementById('triage-priority');
   const summaryEl = document.getElementById('triage-summary');
   const conductEl = document.getElementById('triage-conduct');
@@ -189,27 +349,44 @@
     },
   };
 
-  function renderTriage() {
+  let triageTimer = null;
+  function renderTriage(animateSwap) {
     const entry = triageMatrix[state.symptom]?.[state.timing];
     if (!entry) return;
-    priorityEl.textContent = entry.priority;
-    summaryEl.textContent = entry.summary;
-    conductEl.textContent = entry.conduct;
-    examEl.textContent = entry.exam;
 
-    const text = encodeURIComponent(
-      `Olá! Vim pela landing page do Dr. Marcelo Pompeu e fiz a triagem inicial:\n` +
-        `• Sinal principal: ${symptomLabels[state.symptom]}\n` +
-        `• Tempo decorrido: ${timingLabels[state.timing]}\n` +
-        `• Prioridade indicada: ${entry.priority}\n\n` +
-        `Gostaria de verificar disponibilidade de avaliação.`
-    );
-    ctaEl.href = `https://api.whatsapp.com/send?phone=5561985493951&text=${text}`;
+    const applyText = () => {
+      priorityEl.textContent = entry.priority;
+      summaryEl.textContent = entry.summary;
+      conductEl.textContent = entry.conduct;
+      examEl.textContent = entry.exam;
+
+      const text = encodeURIComponent(
+        `Olá! Vim pela landing page do Dr. Marcelo Pompeu e fiz a triagem inicial:\n` +
+          `• Sinal principal: ${symptomLabels[state.symptom]}\n` +
+          `• Tempo decorrido: ${timingLabels[state.timing]}\n` +
+          `• Prioridade indicada: ${entry.priority}\n\n` +
+          `Gostaria de verificar disponibilidade de avaliação.`
+      );
+      ctaEl.href = `https://api.whatsapp.com/send?phone=5561985493951&text=${text}`;
+    };
+
+    if (!animateSwap || prefersReduced || !triageResult) {
+      applyText();
+      return;
+    }
+
+    clearTimeout(triageTimer);
+    triageResult.classList.add('is-updating');
+    triageTimer = setTimeout(() => {
+      applyText();
+      triageResult.classList.remove('is-updating');
+    }, 90);
   }
 
   function bindGroup(buttons, key) {
     buttons.forEach((btn) => {
       btn.addEventListener('click', () => {
+        if (state[key] === btn.dataset[key]) return;
         buttons.forEach((item) => {
           item.classList.remove('is-active');
           item.setAttribute('aria-pressed', 'false');
@@ -217,12 +394,12 @@
         btn.classList.add('is-active');
         btn.setAttribute('aria-pressed', 'true');
         state[key] = btn.dataset[key];
-        renderTriage();
+        renderTriage(true);
       });
     });
   }
 
   bindGroup(symptomButtons, 'symptom');
   bindGroup(timingButtons, 'timing');
-  renderTriage();
+  renderTriage(false);
 })();

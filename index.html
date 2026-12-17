@@ -9,13 +9,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
 
-  <!-- Header fixo claro estilo consultório médico -->
-  <header class="site-header">
+  <!-- Header fixo com highlight pôr do sol ligado ao progresso de leitura -->
+  <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <a href="#topo" class="brand-link" aria-label="Dr. Marcelo Pompeu Início">
         <img
@@ -29,7 +29,7 @@
 
       <nav class="header-nav" aria-label="Navegação principal">
         <a href="#condicoes">Tratamentos</a>
-        <a href="#etapas">Como funciona</a>
+        <a href="#etapas">Protocolo</a>
         <a href="#triagem">Triagem</a>
         <a href="#sobre">Dr. Marcelo</a>
         <a href="#duvidas">Dúvidas</a>
@@ -55,10 +55,12 @@
       </div>
     </div>
 
+    <div class="header-sunset-glow" id="headerSunset" aria-hidden="true"></div>
+
     <div id="mobile-menu" class="mobile-menu" hidden>
       <nav aria-label="Menu móvel">
         <a href="#condicoes">Tratamentos</a>
-        <a href="#etapas">Como funciona</a>
+        <a href="#etapas">Protocolo</a>
         <a href="#triagem">Triagem de urgência</a>
         <a href="#sobre">Dr. Marcelo Pompeu</a>
         <a href="#duvidas">Dúvidas</a>
@@ -76,11 +78,11 @@
   </header>
 
   <main id="conteudo">
-    <!-- 1. Hero Split Editorial (baseado em barbaramoura.com.br) -->
+    <!-- 1. Hero Editorial Assimétrico -->
     <section id="topo" class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="doctor-badge">
+          <div class="doctor-badge hero-stagger-3">
             <img
               src="assets/dr-marcelo-pompeu.jpg"
               alt="Dr. Marcelo Pompeu"
@@ -94,15 +96,15 @@
             </div>
           </div>
 
-          <h1 class="hero-title">
+          <h1 class="hero-title hero-stagger-1">
             Reparo seguro para <em>complicações estéticas</em>
           </h1>
 
-          <p class="hero-lead">
-            Dermatologia com critério médico em Brasília. Oclusões vasculares, nódulos, assimetrias e lesões pós-procedimento têm tratamento com diagnóstico antes de qualquer intervenção.
+          <p class="hero-lead hero-stagger-2">
+            Dermatologia com critério médico em Brasília. Oclusões vasculares, nódulos, assimetrias e lesões pós-procedimento tratados com diagnóstico anatômico antes de qualquer intervenção.
           </p>
 
-          <div class="hero-cta-wrap">
+          <div class="hero-cta-wrap hero-stagger-2">
             <a
               href="https://api.whatsapp.com/send?phone=5561985493951&text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20com%20o%20Dr.%20Marcelo%20Pompeu."
               target="_blank"
@@ -112,15 +114,15 @@
               <span>Agendar avaliação com o Dr.</span>
               <span class="btn-circle" aria-hidden="true">→</span>
             </a>
-            <a href="#triagem" class="btn-text-link">Fazer triagem rápida de urgência</a>
+            <a href="#triagem" class="btn-text-link">Fazer triagem de urgência</a>
           </div>
 
-          <p class="hero-meta">
+          <p class="hero-meta hero-stagger-3">
             Atendimento em <strong>Brasília</strong> · Encaixe prioritário para casos agudos
           </p>
         </div>
 
-        <div class="hero-media">
+        <figure class="hero-media hero-media-reveal">
           <img
             src="assets/dr-marcelo-pompeu.jpg"
             alt="Dr. Marcelo Faro Pompeu, médico dermatologista em Brasília"
@@ -128,11 +130,11 @@
             height="1080"
             loading="eager"
           >
-        </div>
+        </figure>
       </div>
     </section>
 
-    <!-- 2. Bloco Escuro de Critério Médico + Mosaico Visual -->
+    <!-- 2. Bloco de Critério Médico + Slider Direcional -->
     <section class="section section-tight">
       <div class="container">
         <div class="manifesto-card">
@@ -197,132 +199,125 @@
       </div>
     </section>
 
-    <!-- 3. Tratamentos / Complicações (cards com ícones, bullets e hover) -->
+    <!-- 3. Índice Editorial Interativo de Complicações (substitui os 6 cards genéricos) -->
     <section id="condicoes" class="section">
       <div class="container">
-        <div class="section-header-center">
-          <p class="eyebrow eyebrow-dark">Conheça os tratamentos</p>
-          <h2 class="serif-heading">
-            <em>Cada queixa pede um caminho.</em> A consulta define o seu.
-          </h2>
+        <div class="index-header">
+          <div>
+            <p class="eyebrow eyebrow-dark">Conheça os tratamentos</p>
+            <h2 class="serif-heading">
+              <em>Cada queixa pede um caminho.</em> A consulta define o seu.
+            </h2>
+          </div>
+          <p class="section-intro">
+            Passe o cursor ou selecione uma condição abaixo para ver o protocolo clínico e a indicação correspondente.
+          </p>
         </div>
 
-        <div class="conditions-grid">
-          <article class="soft-card">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-4.35-6-10a6 6 0 1 1 12 0c0 5.65-6 10-6 10z"/><path d="M12 8v5"/><path d="M9.5 10.5h5"/></svg>
-            </div>
-            <h3>Oclusão vascular e isquemia</h3>
-            <ul class="card-bullets">
-              <li>Hialuronidase guiada em alta precisão</li>
-              <li>Suporte de perfusão e proteção tecidual</li>
-            </ul>
-          </article>
+        <div class="conditions-showcase">
+          <div class="conditions-index" role="tablist" aria-label="Complicações estéticas tratadas">
+            <button type="button" class="index-row is-active" data-cond="vascular" role="tab" aria-selected="true">
+              <span class="index-row-title">Oclusão vascular e isquemia</span>
+              <span class="index-row-arrow" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="index-row" data-cond="nodulos" role="tab" aria-selected="false">
+              <span class="index-row-title">Nódulos, biofilme e granulomas</span>
+              <span class="index-row-arrow" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="index-row" data-cond="migracao" role="tab" aria-selected="false">
+              <span class="index-row-title">Migração, assimetrias e efeito Tyndall</span>
+              <span class="index-row-arrow" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="index-row" data-cond="laser" role="tab" aria-selected="false">
+              <span class="index-row-title">Queimaduras pós-laser e manchas</span>
+              <span class="index-row-arrow" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="index-row" data-cond="cicatrizes" role="tab" aria-selected="false">
+              <span class="index-row-title">Cicatrizes, queloides e fibroses</span>
+              <span class="index-row-arrow" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="index-row" data-cond="segunda" role="tab" aria-selected="false">
+              <span class="index-row-title">Segunda opinião técnica</span>
+              <span class="index-row-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
 
-          <article class="soft-card">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/><circle cx="11" cy="11" r="2.5"/></svg>
+          <aside class="condition-preview" id="conditionPreview" aria-live="polite">
+            <div class="preview-visual" id="previewVisual" style="background-image: url('assets/complications-grid-a.jpg'); background-position: 0% 0%;"></div>
+            <div class="preview-body" id="previewBody">
+              <span class="preview-tag" id="previewTag">Urgência vascular</span>
+              <h3 id="previewTitle">Oclusão vascular e isquemia</h3>
+              <ul class="preview-bullets" id="previewBullets">
+                <li>Hialuronidase guiada em alta precisão</li>
+                <li>Suporte de perfusão e proteção da viabilidade da pele</li>
+              </ul>
+              <a
+                id="previewCta"
+                href="https://api.whatsapp.com/send?phone=5561985493951&text=Ol%C3%A1%2C%20gostaria%20de%20avaliar%20um%20caso%20de%20oclus%C3%A3o%20vascular%20com%20o%20Dr.%20Marcelo%20Pompeu."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-text-link"
+              >
+                Solicitar avaliação para este quadro →
+              </a>
             </div>
-            <h3>Nódulos e granulomas</h3>
-            <ul class="card-bullets">
-              <li>Diferenciação entre biofilme e inflamação</li>
-              <li>Remoção ou controle de bioestimuladores e PMMA</li>
-            </ul>
-          </article>
-
-          <article class="soft-card">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 3l3 3-9 9-4 1 1-4 9-9z"/><path d="M3 21h18"/></svg>
-            </div>
-            <h3>Migração e assimetrias</h3>
-            <ul class="card-bullets">
-              <li>Dissolução seletiva em lábios e olheiras</li>
-              <li>Correção de efeito Tyndall sem deformar</li>
-            </ul>
-          </article>
-
-          <article class="soft-card">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
-            </div>
-            <h3>Queimaduras pós-laser</h3>
-            <ul class="card-bullets">
-              <li>Reparo imediato de barreira cutânea</li>
-              <li>Controle de hiperpigmentação pós-inflamatória</li>
-            </ul>
-          </article>
-
-          <article class="soft-card">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16c4-8 12-8 16 0"/><path d="M7 19h10"/></svg>
-            </div>
-            <h3>Cicatrizes complexas</h3>
-            <ul class="card-bullets">
-              <li>Tratamento de queloides e fibroses</li>
-              <li>Reabilitação funcional e estética da pele</li>
-            </ul>
-          </article>
-
-          <article class="soft-card soft-card-accent">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-            </div>
-            <h3>Segunda opinião técnica</h3>
-            <ul class="card-bullets">
-              <li>Avaliação imparcial de casos externos</li>
-              <li>Plano seguro antes de novas intervenções</li>
-            </ul>
-          </article>
+          </aside>
         </div>
       </div>
     </section>
 
-    <!-- 4. Como funciona (4 etapas claras + imagem diagnóstica) -->
+    <!-- 4. Protocolo Editorial em 4 Etapas (sem caixas genéricas) -->
     <section id="etapas" class="section section-surface">
-      <div class="container">
-        <div class="steps-head">
-          <div>
-            <p class="eyebrow eyebrow-dark">Como funciona</p>
-            <h2 class="serif-heading">
-              Da primeira consulta ao reparo, <em>com previsibilidade.</em>
-            </h2>
-          </div>
-          <figure class="steps-thumb">
+      <div class="container process-split">
+        <div class="process-lead-col">
+          <p class="eyebrow eyebrow-dark">Como funciona</p>
+          <h2 class="serif-heading">
+            Da primeira consulta ao reparo, <em>com previsibilidade.</em>
+          </h2>
+          <p class="section-intro process-intro">
+            Nada é feito sem que você entenda o plano anatômico, os exames indicados e cada etapa da recuperação.
+          </p>
+          <figure class="process-photo">
             <img
               src="assets/ultrasound-diagnostics.jpg"
               alt="Transdutor de ultrassom dermatológico de alta frequência"
-              width="520"
-              height="360"
+              width="640"
+              height="440"
               loading="lazy"
             >
           </figure>
         </div>
 
-        <div class="steps-grid">
-          <article class="step-card">
+        <ol class="process-list">
+          <li class="process-step">
             <span class="step-tag">Etapa 01</span>
-            <h3>Consulta</h3>
-            <p>Análise detalhada da pele e do histórico do procedimento para alinhar conduta com honestidade.</p>
-          </article>
-
-          <article class="step-card">
+            <div>
+              <h3>Consulta e escuta clínica</h3>
+              <p>Análise detalhada da pele, do histórico do procedimento e alinhamento honesto do prognóstico.</p>
+            </div>
+          </li>
+          <li class="process-step">
             <span class="step-tag">Etapa 02</span>
-            <h3>Mapeamento</h3>
-            <p>Identificação do material e da profundidade exata antes de aplicar enzimas ou medicações.</p>
-          </article>
-
-          <article class="step-card">
+            <div>
+              <h3>Mapeamento do material</h3>
+              <p>Identificação da substância e da profundidade exata antes de aplicar enzimas ou medicações.</p>
+            </div>
+          </li>
+          <li class="process-step">
             <span class="step-tag">Etapa 03</span>
-            <h3>Intervenção</h3>
-            <p>Dissolução seletiva, controle inflamatório ou reparo realizado em consultório com segurança.</p>
-          </article>
-
-          <article class="step-card">
+            <div>
+              <h3>Intervenção guiada</h3>
+              <p>Dissolução seletiva, controle inflamatório ou reparo realizado em consultório com segurança.</p>
+            </div>
+          </li>
+          <li class="process-step">
             <span class="step-tag">Etapa 04</span>
-            <h3>Acompanhamento</h3>
-            <p>Monitoramento da evolução até a recuperação completa da textura e do contorno natural.</p>
-          </article>
-        </div>
+            <div>
+              <h3>Acompanhamento próximo</h3>
+              <p>Monitoramento da evolução até a recuperação completa da textura e do contorno natural.</p>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -375,7 +370,7 @@
             </fieldset>
           </div>
 
-          <div class="triage-result" aria-live="polite">
+          <div class="triage-result" id="triageResult" aria-live="polite">
             <div class="triage-priority" id="triage-priority">
               Prioridade imediata: atendimento no mesmo dia
             </div>
@@ -409,7 +404,7 @@
       </div>
     </section>
 
-    <!-- 6. Sobre o Dr. Marcelo + Dúvidas Frequentes -->
+    <!-- 6. Sobre o Dr. Marcelo + Consultório -->
     <section id="sobre" class="section section-surface">
       <div class="container about-grid">
         <div class="about-copy">
@@ -525,7 +520,7 @@
       </div>
     </section>
 
-    <!-- 8. Saiba mais / Site Oficial (com logo, degradê branco-laranja e motion) -->
+    <!-- 8. Saiba mais / Site Oficial -->
     <section id="site-oficial" class="section section-portal">
       <div class="portal-motion-glow" aria-hidden="true"></div>
       <div class="container portal-stage">
@@ -571,6 +566,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=8" defer></script>
+  <script src="js/main.js?v=9" defer></script>
 </body>
 </html>
