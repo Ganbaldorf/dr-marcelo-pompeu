@@ -897,9 +897,15 @@ button {
 
 .process-photo img {
   width: 100%;
-  aspect-ratio: 4 / 4.4;
+  aspect-ratio: 4 / 3.35;
   object-fit: cover;
   object-position: 50% 15%;
+}
+
+.process-steps-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .process-list {
@@ -946,14 +952,13 @@ button {
 }
 
 .microfocado-note {
-  grid-column: 1 / -1;
   background-color: var(--bg);
   border-radius: var(--radius-card);
-  padding: 20px 26px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px 22px;
+  padding: 22px 26px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
   border: 1px solid rgba(229, 141, 82, 0.25);
 }
 
@@ -1451,7 +1456,8 @@ button {
     grid-template-columns: 1fr;
   }
 
-  .process-step {
+  .process-step,
+  .microfocado-note {
     grid-template-columns: 1fr;
     gap: 10px;
     padding: 20px;
