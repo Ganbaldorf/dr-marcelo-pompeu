@@ -105,8 +105,8 @@
     vascular: {
       tag: 'Urgência vascular',
       title: 'Obstrução vascular',
-      img: 'assets/complications-grid-a.jpg',
-      pos: '0% 0%',
+      img: 'assets/case-vascular.jpg',
+      pos: 'center',
       bullets: [
         'Hialuronidase guiada em alta precisão',
         'Suporte de perfusão para proteger a viabilidade da pele',
@@ -116,8 +116,8 @@
     infeccao: {
       tag: 'Alerta epidemiológico',
       title: 'Infecção pós-procedimento (abscesso)',
-      img: 'assets/complications-grid-b.jpg',
-      pos: '0% 100%',
+      img: 'assets/case-infeccao.jpg',
+      pos: 'center',
       bullets: [
         'Investigação para epidemia de micobactérias (MNT-CR) e biofilme',
         'Cultura específica, drenagem segura e antibioticoterapia guiada',
@@ -127,8 +127,8 @@
     nodulos: {
       tag: 'Reações tardias',
       title: 'Nódulos dolorosos e duros pós-procedimento',
-      img: 'assets/complications-grid-a.jpg',
-      pos: '100% 100%',
+      img: 'assets/case-nodulos.jpg',
+      pos: 'center',
       bullets: [
         'Avaliação de nódulos que surgem meses ou até anos após o procedimento',
         'Diferenciação por imagem entre granuloma, bioestimulador e preenchedor',
@@ -138,8 +138,8 @@
     pdo: {
       tag: 'Remoção guiada',
       title: 'Fios de PDO (US e retirada com gancho)',
-      img: 'assets/complications-grid-c.jpg',
-      pos: '0% 100%',
+      img: 'assets/case-pdo.jpg',
+      pos: 'center',
       bullets: [
         'Mapeamento exato por ultrassom (US) para localizar o fio',
         'Retirada minimamente invasiva com gancho, sem cicatrizes extensas',
@@ -149,8 +149,8 @@
     etip: {
       tag: 'Resposta imunológica',
       title: 'ETIP (Edema Tardio Intermitente e Persistente)',
-      img: 'assets/complications-grid-b.jpg',
-      pos: '0% 0%',
+      img: 'assets/case-etip.jpg',
+      pos: 'center',
       bullets: [
         'Manejo do inchaço recorrente associado ao ácido hialurônico',
         'Controle inflamatório e definição segura sobre dissolução do produto',
@@ -160,8 +160,8 @@
     tyndall: {
       tag: 'Região periorbitária',
       title: 'Efeito Tyndall',
-      img: 'assets/complications-grid-a.jpg',
-      pos: '0% 100%',
+      img: 'assets/case-tyndall.jpg',
+      pos: 'center',
       bullets: [
         'Correção do aspecto azulado ou acinzentado sob os olhos',
         'Dissolução seletiva do preenchedor aplicado em plano superficial',
@@ -171,8 +171,8 @@
     hipercorrecao: {
       tag: 'Reversão proporcional',
       title: 'Hipercorreção de AH (exagero)',
-      img: 'assets/complications-grid-a.jpg',
-      pos: '100% 0%',
+      img: 'assets/case-hipercorrecao.jpg',
+      pos: 'center',
       bullets: [
         'Reversão controlada do excesso de ácido hialurônico em lábios e face',
         'Devolução da leveza e das proporções naturais sem deformar',

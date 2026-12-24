@@ -546,7 +546,8 @@ button {
 .slider-slide {
   position: absolute;
   inset: 0;
-  background-size: 200% 200%;
+  background-size: cover;
+  background-position: center;
   background-repeat: no-repeat;
   opacity: 0;
   transform: translateX(18px) scale(0.98);
@@ -782,7 +783,8 @@ button {
   width: min(100%, 280px);
   aspect-ratio: 3 / 4;
   border-radius: 16px;
-  background-size: 200% 200%;
+  background-size: cover;
+  background-position: center;
   background-repeat: no-repeat;
   box-shadow: 0 14px 32px rgba(28, 32, 38, 0.12);
   transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
