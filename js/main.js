@@ -104,69 +104,80 @@
   const CONDITIONS_DATA = {
     vascular: {
       tag: 'Urgência vascular',
-      title: 'Oclusão vascular e isquemia',
+      title: 'Obstrução vascular',
       img: 'assets/complications-grid-a.jpg',
       pos: '0% 0%',
       bullets: [
         'Hialuronidase guiada em alta precisão',
-        'Suporte de perfusão e proteção da viabilidade da pele',
+        'Suporte de perfusão para proteger a viabilidade da pele',
       ],
-      msg: 'Olá, gostaria de avaliar um caso de oclusão vascular com o Dr. Marcelo Pompeu.',
+      msg: 'Olá, gostaria de avaliar um caso de obstrução vascular com o Dr. Marcelo Pompeu.',
     },
-    nodulos: {
-      tag: 'Diagnóstico de depósitos',
-      title: 'Nódulos, biofilme e granulomas',
-      img: 'assets/complications-grid-a.jpg',
-      pos: '100% 100%',
-      bullets: [
-        'Diferenciação entre reação inflamatória tardia e biofilme',
-        'Remoção ou controle de bioestimuladores e PMMA',
-      ],
-      msg: 'Olá, gostaria de avaliar nódulos ou granulomas com o Dr. Marcelo Pompeu.',
-    },
-    migracao: {
-      tag: 'Dissolução seletiva',
-      title: 'Migração, assimetrias e efeito Tyndall',
-      img: 'assets/complications-grid-a.jpg',
-      pos: '100% 0%',
-      bullets: [
-        'Dissolução precisa em lábios, olheiras e terço médio',
-        'Correção sem deformar o contorno natural do rosto',
-      ],
-      msg: 'Olá, gostaria de avaliar migração de preenchedor ou efeito Tyndall com o Dr. Marcelo Pompeu.',
-    },
-    laser: {
-      tag: 'Reparo térmico e pigmentar',
-      title: 'Queimaduras pós-laser e manchas',
+    infeccao: {
+      tag: 'Alerta epidemiológico',
+      title: 'Infecção pós-procedimento (abscesso)',
       img: 'assets/complications-grid-b.jpg',
       pos: '0% 100%',
       bullets: [
-        'Proteção imediata da barreira cutânea pós-lesão térmica',
-        'Controle de hiperpigmentação pós-inflamatória resistente',
+        'Investigação para epidemia de micobactérias (MNT-CR) e biofilme',
+        'Cultura específica, drenagem segura e antibioticoterapia guiada',
       ],
-      msg: 'Olá, gostaria de avaliar queimadura ou mancha pós-laser com o Dr. Marcelo Pompeu.',
+      msg: 'Olá, gostaria de avaliar uma suspeita de infecção ou abscesso pós-procedimento com o Dr. Marcelo Pompeu.',
     },
-    cicatrizes: {
-      tag: 'Cirurgia reparadora',
-      title: 'Cicatrizes, queloides e fibroses',
-      img: 'assets/complications-grid-c.jpg',
-      pos: '0% 0%',
-      bullets: [
-        'Tratamento combinado de cicatrizes hipertróficas e queloides',
-        'Reabilitação funcional e estética de fibroses complexas',
-      ],
-      msg: 'Olá, gostaria de avaliar cicatriz ou fibrose com o Dr. Marcelo Pompeu.',
-    },
-    segunda: {
-      tag: 'Parecer especializado',
-      title: 'Segunda opinião técnica',
-      img: 'assets/complications-grid-b.jpg',
+    nodulos: {
+      tag: 'Reações tardias',
+      title: 'Nódulos dolorosos e duros pós-procedimento',
+      img: 'assets/complications-grid-a.jpg',
       pos: '100% 100%',
       bullets: [
-        'Avaliação imparcial para procedimentos feitos em outro serviço',
-        'Planejamento seguro antes de qualquer nova intervenção',
+        'Avaliação de nódulos que surgem meses ou até anos após o procedimento',
+        'Diferenciação por imagem entre granuloma, bioestimulador e preenchedor',
       ],
-      msg: 'Olá, gostaria de agendar uma segunda opinião médica com o Dr. Marcelo Pompeu.',
+      msg: 'Olá, gostaria de avaliar nódulos dolorosos ou duros pós-procedimento com o Dr. Marcelo Pompeu.',
+    },
+    pdo: {
+      tag: 'Remoção guiada',
+      title: 'Fios de PDO (US e retirada com gancho)',
+      img: 'assets/complications-grid-c.jpg',
+      pos: '0% 100%',
+      bullets: [
+        'Mapeamento exato por ultrassom (US) para localizar o fio',
+        'Retirada minimamente invasiva com gancho, sem cicatrizes extensas',
+      ],
+      msg: 'Olá, gostaria de avaliar a retirada de fios de PDO com o Dr. Marcelo Pompeu.',
+    },
+    etip: {
+      tag: 'Resposta imunológica',
+      title: 'ETIP (Edema Tardio Intermitente e Persistente)',
+      img: 'assets/complications-grid-b.jpg',
+      pos: '0% 0%',
+      bullets: [
+        'Manejo do inchaço recorrente associado ao ácido hialurônico',
+        'Controle inflamatório e definição segura sobre dissolução do produto',
+      ],
+      msg: 'Olá, gostaria de avaliar um quadro de ETIP com o Dr. Marcelo Pompeu.',
+    },
+    tyndall: {
+      tag: 'Região periorbitária',
+      title: 'Efeito Tyndall',
+      img: 'assets/complications-grid-a.jpg',
+      pos: '0% 100%',
+      bullets: [
+        'Correção do aspecto azulado ou acinzentado sob os olhos',
+        'Dissolução seletiva do preenchedor aplicado em plano superficial',
+      ],
+      msg: 'Olá, gostaria de avaliar efeito Tyndall nas olheiras com o Dr. Marcelo Pompeu.',
+    },
+    hipercorrecao: {
+      tag: 'Reversão proporcional',
+      title: 'Hipercorreção de AH (exagero)',
+      img: 'assets/complications-grid-a.jpg',
+      pos: '100% 0%',
+      bullets: [
+        'Reversão controlada do excesso de ácido hialurônico em lábios e face',
+        'Devolução da leveza e das proporções naturais sem deformar',
+      ],
+      msg: 'Olá, gostaria de avaliar hipercorreção de ácido hialurônico com o Dr. Marcelo Pompeu.',
     },
   };
 
@@ -232,9 +243,9 @@
   const state = { symptom: 'vascular', timing: 'agudo' };
   const symptomLabels = {
     vascular: 'Dor intensa, palidez ou mancha arroxeada',
-    nodulo: 'Caroço, nódulo ou endurecimento local',
-    assimetria: 'Excesso, inchaço persistente ou migração',
-    queimadura: 'Ferida, crosta ou mancha pós-laser/peeling',
+    infeccao: 'Abscesso, calor local ou secreção',
+    nodulo: 'Nódulo duro, ETIP ou fio de PDO palpável',
+    hipercorrecao: 'Excesso de AH ou efeito Tyndall',
   };
   const timingLabels = {
     agudo: 'Últimas 72 horas',
@@ -247,7 +258,7 @@
       agudo: {
         priority: 'Prioridade imediata: atendimento no mesmo dia',
         summary:
-          'Sinais agudos como dor desproporcional, livedo ou palidez nas primeiras 72 horas sugerem comprometimento vascular e exigem avaliação presencial rápida para reversão.',
+          'Sinais agudos como dor desproporcional, livedo ou palidez nas primeiras 72 horas sugerem obstrução vascular e exigem avaliação presencial rápida para reversão.',
         conduct:
           'Não aplicar gelo, evitar compressão local e manter a área fotografada para registro evolutivo até a consulta.',
         exam: 'Exame clínico vascular e mapeamento do plano subcutâneo para conduta imediata.',
@@ -263,88 +274,88 @@
       tardio: {
         priority: 'Avaliação reparadora programada',
         summary:
-          'Após um mês de um evento vascular ou alteração isquêmica, o foco passa a ser o reparo cicatricial, controle de eritema residual e recuperação da textura cutânea.',
+          'Após um mês de uma obstrução vascular, o foco passa a ser o reparo cicatricial, controle de eritema residual e recuperação da textura cutânea.',
         conduct:
           'Evitar exposição solar direta sobre a área afetada e reunir informações sobre o produto originalmente aplicado.',
         exam: 'Mapeamento de plano subcutâneo e planejamento reparador.',
+      },
+    },
+    infeccao: {
+      agudo: {
+        priority: 'Prioridade alta: avaliação em até 24 horas',
+        summary:
+          'Vermelhidão progressiva, calor local ou formação precoce de abscesso exige investigação clínica antes do uso empírico de antibióticos comuns.',
+        conduct:
+          'Não espremer a lesão e não iniciar pomadas ou antibióticos por conta própria.',
+        exam: 'Avaliação clínica e coleta direcionada caso haja indicação de cultura.',
+      },
+      subagudo: {
+        priority: 'Avaliação prioritária: em até 48 horas',
+        summary:
+          'Entre 2 e 4 semanas, abscessos frios ou secreção persistente podem estar ligados à epidemia de micobactérias pós-procedimento estético, que não respondem a antibióticos comuns.',
+        conduct:
+          'Levar lista de medicações já usadas e informar exatamente qual procedimento foi realizado.',
+        exam: 'Ultrassom local e solicitação de cultura específica para micobactérias (MNT-CR).',
+      },
+      tardio: {
+        priority: 'Avaliação especializada para infecção tardia',
+        summary:
+          'Micobactérias de crescimento rápido e biofilmes podem surgir meses após o procedimento como nódulos ou fístulas persistentes.',
+        conduct:
+          'Reunir histórico do procedimento e evitar novas aplicações sobre a área.',
+        exam: 'Investigação microbiológica específica e mapeamento por ultrassom.',
       },
     },
     nodulo: {
       agudo: {
         priority: 'Avaliação prioritária: em até 48 horas',
         summary:
-          'Nódulos endurecidos precoces podem decorrer de acúmulo superficial de produto, hematoma organizado ou início de reação inflamatória.',
+          'Endurecimentos precoces ou fio de PDO palpável/superficial devem ser avaliados antes que evoluam para extrusão ou processo inflamatório.',
         conduct:
-          'Evitar massagear por conta própria caso haja dor, calor ou vermelhidão local.',
-        exam: 'Avaliação dermatológica para diferenciar hematoma, edema ou depósito.',
+          'Evitar massagear ou tracionar a região caso haja dor ou sensibilidade local.',
+        exam: 'Ultrassom de alta frequência para localizar o depósito ou trajeto do fio de PDO.',
       },
       subagudo: {
         priority: 'Avaliação diagnóstica programada',
         summary:
-          'Caroços que persistem após a segunda semana exigem diferenciação entre depósito mal posicionado, reação inflamatória tardia ou biofilme.',
+          'Nódulos dolorosos, ETIP inicial ou fios de PDO mal posicionados se beneficiam de mapeamento anatômico preciso.',
         conduct:
-          'Se houver calor local, febre ou saída de secreção, sinalize no contato para antecipação de horário.',
-        exam: 'Mapeamento anatômico para identificar o tipo de substância e profundidade.',
+          'Se houver inchaço recorrente (ETIP) após quadros gripais ou vacinas, anote as datas para a consulta.',
+        exam: 'Ultrassom dermatológico para planejar controle clínico ou retirada de fio com gancho.',
       },
       tardio: {
         priority: 'Avaliação diagnóstica programada',
         summary:
-          'Nódulos tardios após meses ou anos costumam estar ligados a reação granulomatosa, biofilme ou migração de bioestimuladores e polímeros.',
+          'Nódulos dolorosos e duros meses ou anos após o procedimento exigem diferenciação entre granuloma, ETIP ou reação a bioestimuladores.',
         conduct:
-          'Reunir, se possível, o histórico de todos os procedimentos realizados na região nos últimos anos.',
-        exam: 'Avaliação de alta precisão para distinguir ácido hialurônico, bioestimuladores ou PMMA.',
+          'Reunir, se possível, o histórico de todos os produtos e fios aplicados na região.',
+        exam: 'Mapeamento por ultrassom para definir dissolução, controle de ETIP ou remoção guiada.',
       },
     },
-    assimetria: {
+    hipercorrecao: {
       agudo: {
         priority: 'Avaliação de acompanhamento: 5 a 7 dias',
         summary:
-          'Inchaço assimétrico nas primeiras 72 horas frequentemente reflete edema pós-procedimento. Caso não haja dor intensa ou mudança de cor, aguarda-se a acomodação inicial antes de intervir.',
+          'Nas primeiras 72 horas parte do volume pode ser edema pós-procedimento. Caso não haja dor intensa ou mudança de cor, aguarda-se a acomodação inicial.',
         conduct:
-          'Observar evolução nas próximas 48 horas. Se surgir dor forte ou mancha esbranquiçada/arroxeada, mude a seleção para sinal vascular.',
-        exam: 'Avaliação clínica comparativa caso o edema persista.',
+          'Observar evolução nas próximas 48 horas. Se surgir dor forte ou palidez, selecione obstrução vascular.',
+        exam: 'Avaliação clínica comparativa caso o excesso persista.',
       },
       subagudo: {
-        priority: 'Avaliação diagnóstica programada',
+        priority: 'Avaliação para dissolução seletiva',
         summary:
-          'Persistência de volume excessivo, efeito Tyndall (tom azulado em olheiras) ou deslocamento após a regressão do edema indica necessidade de ajuste guiado.',
+          'Hipercorreção de ácido hialurônico (exagero) ou efeito Tyndall azulado nas olheiras após regressão do edema têm indicação de reversão proporcional.',
         conduct:
-          'Levar fotos anteriores ao procedimento para comparação precisa de proporções.',
-        exam: 'Mapeamento anatômico para localizar o plano exato do preenchedor.',
+          'Levar fotos anteriores ao procedimento para referência das proporções naturais.',
+        exam: 'Mapeamento anatômico para aplicação seletiva de hialuronidase.',
       },
       tardio: {
         priority: 'Avaliação para dissolução seletiva',
         summary:
-          'Preenchedores migrados ou acumulados ao longo do tempo podem ser dissolvidos de forma seletiva e controlada, sem necessidade de remover todo o volume facial.',
+          'Exageros antigos de ácido hialurônico ou efeito Tyndall persistente podem ser revertidos com precisão sem perder a naturalidade do rosto.',
         conduct:
-          'Evitar novos preenchimentos sobre a área antes da limpeza e reorganização tecidual.',
-        exam: 'Avaliação dermatológica para quantificar depósitos residuais.',
-      },
-    },
-    queimadura: {
-      agudo: {
-        priority: 'Prioridade alta: atendimento em até 24 horas',
-        summary:
-          'Lesões térmicas, bolhas ou crostas extensas após laser, jato de plasma ou peeling profundo exigem proteção imediata da barreira cutânea para prevenir infecção e cicatriz.',
-        conduct:
-          'Não estourar bolhas, não arrancar crostas e suspender ácidos ou maquiagem sobre a área.',
-        exam: 'Dermatoscopia clínica e protocolo de reparação de barreira cutânea.',
-      },
-      subagudo: {
-        priority: 'Avaliação prioritária: em até 72 horas',
-        summary:
-          'Entre 4 dias e 4 semanas, o manejo precoce reduz o risco de hiperpigmentação pós-inflamatória persistente e retração cicatricial.',
-        conduct:
-          'Manter fotoproteção física rigorosa e evitar qualquer novo procedimento térmico.',
-        exam: 'Avaliação dermatoscópica de profundidade da lesão e plano despigmentante seguro.',
-      },
-      tardio: {
-        priority: 'Avaliação reparadora programada',
-        summary:
-          'Manchas residuais, hipocromias ou cicatrizes tardias pós-queimadura demandam protocolo gradual para uniformização de tom e textura.',
-        conduct:
-          'Informar qual equipamento ou substância química foi utilizado na sessão original.',
-        exam: 'Análise clínica de fototipo, profundidade cicatricial e resposta inflamatória.',
+          'Evitar novos preenchimentos antes da reorganização do plano anatômico.',
+        exam: 'Ultrassom dermatológico para quantificar depósitos de ácido hialurônico.',
       },
     },
   };

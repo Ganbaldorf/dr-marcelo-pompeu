@@ -660,11 +660,34 @@ button {
 }
 
 .manifesto-text {
-  margin: 18px 0 28px;
+  margin: 18px 0 20px;
   font-size: 16px;
   line-height: 1.65;
   color: rgba(255, 255, 255, 0.86);
   max-width: 48ch;
+}
+
+.doctor-quote {
+  margin: 0 0 26px;
+  padding: 16px 20px;
+  border-left: 3px solid var(--warm-orange);
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 0 14px 14px 0;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.48;
+  color: #FFF4EC;
+  max-width: 46ch;
+}
+
+.doctor-quote cite {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--warm-peach);
 }
 
 .manifesto-content .btn-inverse {
@@ -871,6 +894,33 @@ button {
   font-size: 15px;
   line-height: 1.55;
   color: var(--ink-muted);
+}
+
+.microfocado-note {
+  grid-column: 1 / -1;
+  background-color: var(--bg);
+  border-radius: var(--radius-card);
+  padding: 20px 26px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+  border: 1px solid rgba(229, 141, 82, 0.25);
+}
+
+.microfocado-note strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.microfocado-note p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  max-width: 68ch;
 }
 
 /* 5. Triagem Interativa */

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
@@ -97,11 +97,11 @@
           </div>
 
           <h1 class="hero-title hero-stagger-1">
-            Reparo seguro para <em>complicações estéticas</em>
+            Seu procedimento não saiu como esperado? <em>Tem solução.</em>
           </h1>
 
           <p class="hero-lead hero-stagger-2">
-            Dermatologia com critério médico em Brasília. Oclusões vasculares, nódulos, assimetrias e lesões pós-procedimento tratados com diagnóstico anatômico antes de qualquer intervenção.
+            Dermatologia reparadora com critério médico em Brasília. Obstrução vascular, infecções por micobactérias, nódulos tardios, fios de PDO, ETIP, efeito Tyndall e excessos de ácido hialurônico tratados com diagnóstico primeiro.
           </p>
 
           <div class="hero-cta-wrap hero-stagger-2">
@@ -141,19 +141,19 @@
           <div class="manifesto-slider" id="manifestoSlider" aria-roledescription="carousel" aria-label="Exemplos de complicações estéticas tratadas">
             <div class="slider-viewport">
               <div class="slider-slide is-active" style="background-image: url('assets/complications-grid-a.jpg'); background-position: 0% 0%;">
-                <span class="slider-caption">Oclusão vascular e livedo</span>
+                <span class="slider-caption">Obstrução vascular</span>
               </div>
               <div class="slider-slide" style="background-image: url('assets/complications-grid-a.jpg'); background-position: 100% 0%;">
-                <span class="slider-caption">Migração labial de preenchedor</span>
+                <span class="slider-caption">Hipercorreção de AH</span>
               </div>
               <div class="slider-slide" style="background-image: url('assets/complications-grid-a.jpg'); background-position: 0% 100%;">
-                <span class="slider-caption">Efeito Tyndall periorbitário</span>
+                <span class="slider-caption">Efeito Tyndall</span>
               </div>
               <div class="slider-slide" style="background-image: url('assets/complications-grid-a.jpg'); background-position: 100% 100%;">
-                <span class="slider-caption">Mapeamento por ultrassom</span>
+                <span class="slider-caption">Nódulos tardios e US</span>
               </div>
               <div class="slider-slide" style="background-image: url('assets/complications-grid-b.jpg'); background-position: 0% 100%;">
-                <span class="slider-caption">Hiperpigmentação pós-procedimento</span>
+                <span class="slider-caption">Infecção e abscessos</span>
               </div>
             </div>
 
@@ -183,8 +183,12 @@
               Reversão não é sorte. <em>É critério médico.</em>
             </h2>
             <p class="manifesto-text">
-              O erro mais comum diante de uma intercorrência é aplicar enzimas ou novos produtos sem enxergar o plano anatômico. Aqui, cada decisão é médica e preserva a sua fisionomia.
+              O erro mais comum diante de uma intercorrência é aplicar enzimas, corticoides ou novos produtos sem enxergar o plano anatômico. Aqui, cada decisão é médica e preserva a sua fisionomia.
             </p>
+            <blockquote class="doctor-quote">
+              “Os infectologistas já alertam que vivemos uma epidemia de infecções por micobactérias e reações tardias após procedimentos estéticos. Sem diagnóstico exato e ultrassom, o tratamento errado só atrasa a cura.”
+              <cite>Dr. Marcelo Faro Pompeu · Dermatologista SBD/SBCD</cite>
+            </blockquote>
             <a
               href="https://api.whatsapp.com/send?phone=5561985493951&text=Ol%C3%A1%2C%20preciso%20de%20avalia%C3%A7%C3%A3o%20dermatol%C3%B3gica%20para%20uma%20intercorr%C3%AAncia."
               target="_blank"
@@ -217,27 +221,31 @@
         <div class="conditions-showcase">
           <div class="conditions-index" role="tablist" aria-label="Complicações estéticas tratadas">
             <button type="button" class="index-row is-active" data-cond="vascular" role="tab" aria-selected="true">
-              <span class="index-row-title">Oclusão vascular e isquemia</span>
+              <span class="index-row-title">Obstrução vascular</span>
+              <span class="index-row-arrow" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="index-row" data-cond="infeccao" role="tab" aria-selected="false">
+              <span class="index-row-title">Infecção pós-procedimento (abscesso)</span>
               <span class="index-row-arrow" aria-hidden="true">→</span>
             </button>
             <button type="button" class="index-row" data-cond="nodulos" role="tab" aria-selected="false">
-              <span class="index-row-title">Nódulos, biofilme e granulomas</span>
+              <span class="index-row-title">Nódulos dolorosos e duros tardios</span>
               <span class="index-row-arrow" aria-hidden="true">→</span>
             </button>
-            <button type="button" class="index-row" data-cond="migracao" role="tab" aria-selected="false">
-              <span class="index-row-title">Migração, assimetrias e efeito Tyndall</span>
+            <button type="button" class="index-row" data-cond="pdo" role="tab" aria-selected="false">
+              <span class="index-row-title">Fios de PDO (US e retirada com gancho)</span>
               <span class="index-row-arrow" aria-hidden="true">→</span>
             </button>
-            <button type="button" class="index-row" data-cond="laser" role="tab" aria-selected="false">
-              <span class="index-row-title">Queimaduras pós-laser e manchas</span>
+            <button type="button" class="index-row" data-cond="etip" role="tab" aria-selected="false">
+              <span class="index-row-title">ETIP (Edema Tardio Intermitente e Persistente)</span>
               <span class="index-row-arrow" aria-hidden="true">→</span>
             </button>
-            <button type="button" class="index-row" data-cond="cicatrizes" role="tab" aria-selected="false">
-              <span class="index-row-title">Cicatrizes, queloides e fibroses</span>
+            <button type="button" class="index-row" data-cond="tyndall" role="tab" aria-selected="false">
+              <span class="index-row-title">Efeito Tyndall</span>
               <span class="index-row-arrow" aria-hidden="true">→</span>
             </button>
-            <button type="button" class="index-row" data-cond="segunda" role="tab" aria-selected="false">
-              <span class="index-row-title">Segunda opinião técnica</span>
+            <button type="button" class="index-row" data-cond="hipercorrecao" role="tab" aria-selected="false">
+              <span class="index-row-title">Hipercorreção de AH (exagero)</span>
               <span class="index-row-arrow" aria-hidden="true">→</span>
             </button>
           </div>
@@ -248,14 +256,14 @@
             </div>
             <div class="preview-body" id="previewBody">
               <span class="preview-tag" id="previewTag">Urgência vascular</span>
-              <h3 id="previewTitle">Oclusão vascular e isquemia</h3>
+              <h3 id="previewTitle">Obstrução vascular</h3>
               <ul class="preview-bullets" id="previewBullets">
                 <li>Hialuronidase guiada em alta precisão</li>
-                <li>Suporte de perfusão e proteção da viabilidade da pele</li>
+                <li>Suporte de perfusão para proteger a viabilidade da pele</li>
               </ul>
               <a
                 id="previewCta"
-                href="https://api.whatsapp.com/send?phone=5561985493951&text=Ol%C3%A1%2C%20gostaria%20de%20avaliar%20um%20caso%20de%20oclus%C3%A3o%20vascular%20com%20o%20Dr.%20Marcelo%20Pompeu."
+                href="https://api.whatsapp.com/send?phone=5561985493951&text=Ol%C3%A1%2C%20gostaria%20de%20avaliar%20um%20caso%20de%20obstru%C3%A7%C3%A3o%20vascular%20com%20o%20Dr.%20Marcelo%20Pompeu."
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn-text-link"
@@ -320,6 +328,14 @@
             </div>
           </li>
         </ol>
+
+        <div class="microfocado-note">
+          <span class="step-tag">Estética com critério</span>
+          <div>
+            <strong>Ultrassom Microfocado</strong>
+            <p>O Dr. Marcelo também realiza Ultrassom Microfocado no consultório para estímulo de colágeno e firmeza facial com naturalidade, sempre após avaliação médica individual.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -344,14 +360,14 @@
                 <button type="button" class="choice-btn is-active" data-symptom="vascular" aria-pressed="true">
                   Dor intensa, palidez ou mancha arroxeada
                 </button>
+                <button type="button" class="choice-btn" data-symptom="infeccao" aria-pressed="false">
+                  Abscesso, calor local ou secreção
+                </button>
                 <button type="button" class="choice-btn" data-symptom="nodulo" aria-pressed="false">
-                  Caroço, nódulo ou endurecimento
+                  Nódulo duro, ETIP ou fio de PDO palpável
                 </button>
-                <button type="button" class="choice-btn" data-symptom="assimetria" aria-pressed="false">
-                  Excesso, inchaço ou migração
-                </button>
-                <button type="button" class="choice-btn" data-symptom="queimadura" aria-pressed="false">
-                  Ferida, crosta ou mancha pós-laser
+                <button type="button" class="choice-btn" data-symptom="hipercorrecao" aria-pressed="false">
+                  Excesso de AH ou efeito Tyndall
                 </button>
               </div>
             </fieldset>
@@ -581,6 +597,6 @@
     <span class="whatsapp-float-label">WhatsApp</span>
   </a>
 
-  <script src="js/main.js?v=9" defer></script>
+  <script src="js/main.js?v=13" defer></script>
 </body>
 </html>
