@@ -413,4 +413,14 @@
   bindGroup(symptomButtons, 'symptom');
   bindGroup(timingButtons, 'timing');
   renderTriage(false);
+
+  // Pause other videos when one starts playing
+  const videos = Array.from(document.querySelectorAll('#videos video'));
+  videos.forEach((vid) => {
+    vid.addEventListener('play', () => {
+      videos.forEach((other) => {
+        if (other !== vid && !other.paused) other.pause();
+      });
+    });
+  });
 })();
