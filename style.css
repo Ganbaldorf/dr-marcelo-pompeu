@@ -395,14 +395,16 @@ button {
 
 .hero-title em {
   font-style: italic;
-  display: inline-block;
+  display: block;
+  margin-top: 0.06em;
 }
 
 .hero-rotator-line {
-  display: inline-flex;
+  display: flex;
   align-items: baseline;
   white-space: nowrap;
   max-width: 100%;
+  margin-top: 0.08em;
 }
 
 .hero-rotator {
@@ -412,12 +414,12 @@ button {
   height: 1.24em;
   overflow: hidden;
   padding: 0.04em 0.26em;
-  margin-right: 0.04em;
+  margin-right: 0.02em;
   border-radius: 12px;
   background: rgba(212, 134, 74, 0.13);
   border: 1px solid rgba(212, 134, 74, 0.28);
   color: var(--ink);
-  transition: width 340ms var(--ease-out);
+  transition: width 260ms var(--ease-out);
 }
 
 .hero-rotator-item {
@@ -426,8 +428,8 @@ button {
   top: 0.04em;
   white-space: nowrap;
   opacity: 0;
-  transform: translateY(42%);
-  transition: transform 360ms var(--ease-out), opacity 280ms var(--ease-out);
+  transform: translateY(36%);
+  transition: transform 280ms var(--ease-out), opacity 220ms var(--ease-out);
   pointer-events: none;
 }
 
@@ -439,7 +441,8 @@ button {
 
 .hero-rotator-item.is-leaving {
   opacity: 0;
-  transform: translateY(-42%);
+  transform: translateY(-36%);
+  transition: transform 150ms var(--ease-out), opacity 130ms var(--ease-out);
 }
 
 @media (prefers-reduced-motion: reduce) {

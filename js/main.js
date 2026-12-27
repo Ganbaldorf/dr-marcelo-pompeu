@@ -436,7 +436,7 @@
         const active = rotItems[rotIdx];
         if (!active) return;
         const pad = parseFloat(getComputedStyle(heroRotator).paddingLeft) * 2 || 0;
-        const w = Math.ceil(active.getBoundingClientRect().width + pad + 2);
+        const w = Math.ceil(active.getBoundingClientRect().width + pad);
         heroRotator.style.width = `${w}px`;
       };
 
@@ -447,15 +447,14 @@
 
         prev.classList.remove('is-active');
         prev.classList.add('is-leaving');
-        next.classList.remove('is-leaving');
-        next.classList.add('is-active');
-
-        rotIdx = nextIdx;
-        syncRotatorWidth();
 
         setTimeout(() => {
           prev.classList.remove('is-leaving');
-        }, 380);
+          next.classList.remove('is-leaving');
+          next.classList.add('is-active');
+          rotIdx = nextIdx;
+          syncRotatorWidth();
+        }, 145);
       };
 
       const startRotator = () => {
