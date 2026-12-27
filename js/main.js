@@ -435,8 +435,8 @@
       const syncRotatorWidth = () => {
         const active = rotItems[rotIdx];
         if (!active) return;
-        const pad = parseFloat(getComputedStyle(heroRotator).paddingLeft) * 2 || 0;
-        const w = Math.ceil(active.getBoundingClientRect().width + pad);
+        const padRight = parseFloat(getComputedStyle(heroRotator).paddingRight) || 0;
+        const w = Math.ceil(active.getBoundingClientRect().width + padRight);
         heroRotator.style.width = `${w}px`;
       };
 
@@ -454,7 +454,7 @@
           next.classList.add('is-active');
           rotIdx = nextIdx;
           syncRotatorWidth();
-        }, 145);
+        }, 125);
       };
 
       const startRotator = () => {
