@@ -423,4 +423,62 @@
       });
     });
   });
+
+  // Hero complication rotator
+  const heroRotator = document.getElementById('heroRotator');
+  if (heroRotator) {
+    const rotItems = Array.from(heroRotator.querySelectorAll('.hero-rotator-item'));
+    if (rotItems.length > 1) {
+      let rotIdx = 0;
+      let rotTimer = null;
+
+      const syncRotatorWidth = () => {
+        const active = rotItems[rotIdx];
+        if (!active) return;
+        const pad = parseFloat(getComputedStyle(heroRotator).paddingLeft) * 2 || 0;
+        const w = Math.ceil(active.getBoundingClientRect().width + pad + 2);
+        heroRotator.style.width = `${w}px`;
+      };
+
+      const stepRotator = () => {
+        const prev = rotItems[rotIdx];
+        const nextIdx = (rotIdx + 1) % rotItems.length;
+        const next = rotItems[nextIdx];
+
+        prev.classList.remove('is-active');
+        prev.classList.add('is-leaving');
+        next.classList.remove('is-leaving');
+        next.classList.add('is-active');
+
+        rotIdx = nextIdx;
+        syncRotatorWidth();
+
+        setTimeout(() => {
+          prev.classList.remove('is-leaving');
+        }, 380);
+      };
+
+      const startRotator = () => {
+        if (prefersReduced) return;
+        clearInterval(rotTimer);
+        rotTimer = setInterval(stepRotator, 2400);
+      };
+
+      syncRotatorWidth();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(syncRotatorWidth);
+      }
+      window.addEventListener('resize', syncRotatorWidth);
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          clearInterval(rotTimer);
+        } else {
+          startRotator();
+        }
+      });
+
+      startRotator();
+    }
+  }
 })();

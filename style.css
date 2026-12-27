@@ -386,15 +386,67 @@ button {
 .hero-title {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(2.65rem, 5.2vw, 4.55rem);
+  font-size: clamp(2.25rem, 4.35vw, 3.85rem);
   font-weight: 400;
-  line-height: 0.98;
+  line-height: 1.06;
   letter-spacing: -0.03em;
-  max-width: 13.5ch;
+  max-width: 16.5ch;
 }
 
 .hero-title em {
   font-style: italic;
+  display: inline-block;
+}
+
+.hero-rotator-line {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.hero-rotator {
+  position: relative;
+  display: inline-block;
+  vertical-align: -0.14em;
+  height: 1.24em;
+  overflow: hidden;
+  padding: 0.04em 0.26em;
+  margin-right: 0.04em;
+  border-radius: 12px;
+  background: rgba(212, 134, 74, 0.13);
+  border: 1px solid rgba(212, 134, 74, 0.28);
+  color: var(--ink);
+  transition: width 340ms var(--ease-out);
+}
+
+.hero-rotator-item {
+  position: absolute;
+  left: 0.26em;
+  top: 0.04em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(42%);
+  transition: transform 360ms var(--ease-out), opacity 280ms var(--ease-out);
+  pointer-events: none;
+}
+
+.hero-rotator-item.is-active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.hero-rotator-item.is-leaving {
+  opacity: 0;
+  transform: translateY(-42%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rotator,
+  .hero-rotator-item {
+    transition: none;
+  }
 }
 
 .hero-lead {
